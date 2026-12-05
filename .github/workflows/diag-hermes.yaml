@@ -1,0 +1,38 @@
+name: Diag Hermes Logs
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    environment: homelab
+    steps:
+      - name: Write SSH key
+        run: |
+          install -m 600 -D /dev/null ~/.ssh/lxc_ed25519
+          printf '%s\n' "${{ secrets.LXC_SSH_PRIVATE_KEY }}" > ~/.ssh/lxc_ed25519
+      - name: Join Tailscale network
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:github-actions
+      - name: Get hermes-tools state and logs
+        run: |
+          for user in root akmin; do
+            echo "=== trying $user@192.168.20.208 ==="
+            if ssh -i ~/.ssh/lxc_ed25519 -o BatchMode=yes -o StrictHostKeyChecking=no -o ConnectTimeout=10 "$user@192.168.20.208" '
+              echo "host: $(hostname) user: $(whoami)"
+              echo "=== disk ==="
+              df -h / /var/lib/docker 2>/dev/null || true
+              echo "=== containers ==="
+              docker ps -a --filter name=hermes --format "{{.Names}} | {{.Status}} | {{.Image}}"
+              echo "=== hermes-tools logs ==="
+              docker logs hermes-tools --tail 400 2>&1
+              echo "=== docker system df ==="
+              docker system df 2>&1
+            '; then break; fi
+          done
