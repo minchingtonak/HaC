@@ -103,7 +103,12 @@ else
 fi
 
 log "installing packages"
-"${WORK}/aqua" install -a
+# GH_TOKEN is meant for the gh auth step below, not for aqua. aqua shells out
+# to `gh attestation verify`, which picks the variable up, and an expired or
+# under-scoped token makes that return HTTP 401. aqua retries and then treats
+# the attestation failure as fatal, so the whole toolchain install fails.
+# Run aqua without it; unauthenticated attestation verification works.
+env -u GH_TOKEN "${WORK}/aqua" install -a
 
 log "copying executables into ${BIN_DIR}"
 "${WORK}/aqua" cp -a -o "${BIN_DIR}"
