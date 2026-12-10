@@ -3,8 +3,6 @@ config:
   HaC-platform:sopsAgeKeys:
     admin:
       secure: v1:ItrnVuD45neGXCdM:JJTOmqb5R8AOo95CqzcDWbEu84eOTlC7nGtFzZforDFXwldHvUM2Afoe6I9up5wxM3dpn+dJKoqo8D+gE2tX3ZUanD8VKJWULK+yUED+b33wvP3GNXrERu7AMCx+hzIeWGWCWBVzEqFAqhqf4AAsqqYAIAtLnht/pNShhpXOLrevOjujobKPchIgxtiAoCbbrcxxQ5PJxcaVqOdibzMyMd7sTb1Ti4+Z3TzXHuSxahFzRXkGbYkFtoEf2cS66KAZtgzJqIE3P60Qz8HQ
-    ai:
-      secure: v1:RgNWZAMVN2cujH/z:MZ8eQh7uTe0VVoUp+7VgWdNj+1ftZgfFrWgOtxMEYns2xQ0tcnNklTpZbIl9aM1Ob6tMfW1fpuPeTMjJ3Hgj9Lg3mE98ThNFcp+2IozUJ/0riyQ8EKxdMnqKsn51WijWMcFrAYUG4GxEAIIdwGTgoGlOQGtdD5OBMlTtktOJc+69ESodn4uIR3Dk25EkHe5il61iMJM0Pn7OAvUAZktEWUzN3tITdrpmyvZNs6jsQWtQNUe6xmW9PCe1DY+xFqkjhDe2VdbArlQapFm1
     backup:
       secure: v1:OFZMz7QbrbA9swqc:FT01Vm5tGZsBQwpIRnHLuUO8NXpDH5MTtP85rNTDehRFwAVIvtmgmJFyJxF1H5m/ynOcgoRIQUklP7GspwJqyRtgnAbKT5W5E7YaMta9HWdHg1g07e+IzFyilcAqgxlMS5nUHVy2ctm6KyE1+W+jjwf8cM2qHFn/Td8/hqeUxuuYJmH8B12fDydDC5qoHDrw72VreTdYCRXTCPa6co4mFDyx0Y3hH8CquEBjdNpapWUOZZNu7C7Dy0r5pvT7nWgXCF16G0v/z9w1/ikV
   HaC-platform:pveUsername:

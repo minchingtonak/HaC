@@ -53,16 +53,6 @@ const accept = (proto: "tcp" | "udp", dport: string, comment: string) => ({
 // Which stacks each host runs is hosts/<hostname>/.doco-cd.yml, not this file.
 export const HOSTS: Host[] = [
   {
-    hostname: "ai",
-    id: 208,
-    description: "ollama runner",
-    cores: 16,
-    memory: 30720,
-    swap: 30720,
-    disk: 128,
-    mounts: [appData("ai")],
-  },
-  {
     hostname: "admin",
     id: 213,
     description: "homelab administration-related apps",

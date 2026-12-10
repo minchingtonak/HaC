@@ -8,16 +8,12 @@
 keys:
   - &operator age1whm4tsad6ku4u4sdhnaa54tklt8hd9fzvelwem86pxfs9hzk0pjskru2jj
   - &admin age1mm5gqq4xzkyjsdug58vfkmvvq08wzssae3e42rzncmn6804vdavsuykn42
-  - &ai age1jefhpcxxl6umfyyrcekfdh6wsf4tnz0llp9ncvw9k0uamul3c5rq56kzt2
   - &backup age12422320e3hxys3542mkehwr5uuv8s5ynhlrtznsf3h64s0yxqaesa4hhz8
 creation_rules:
   # every host
   - path_regex: ^stacks/(doco-cd|traefik)/.+\.sops\.(env|txt)$
     key_groups:
-      - age: [*operator, *admin, *ai, *backup]
+      - age: [*operator, *admin, *backup]
   - path_regex: ^stacks/(homepage|pocket-id)/.+\.sops\.(env|txt)$
     key_groups:
       - age: [*operator, *admin]
-  - path_regex: ^stacks/hermes/.+\.sops\.(env|txt)$
-    key_groups:
-      - age: [*operator, *ai]

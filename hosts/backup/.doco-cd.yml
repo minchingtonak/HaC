@@ -1,11 +1,3 @@
-# Stacks doco-cd deploys on the backup LXC, one YAML document each.
-# https://doco.cd/latest/Deploy-Settings/
-#
-# Every document sets HOST/HOST_DOMAIN for compose interpolation. Stacks that
-# join the traefik network depend on traefik, which creates it.
-#
-# doco-cd deploys itself from here too: the doco-cd entry must keep the project
-# name it was bootstrapped with (see pulumi/doco-cd.ts).
 name: doco-cd
 working_dir: stacks/doco-cd
 environment: { HOST: backup, HOST_DOMAIN: backup.homelab.akmin.dev }

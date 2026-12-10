@@ -43,7 +43,7 @@ hac/
     hosts.ts              # 3 hosts as typed TS objects (replaces TOML + zod + handlebars)
     lxc.ts                # Container, firewall, Porkbun DNS
     doco-cd.ts            # adapted from PaC: age key + one-time doco-cd bootstrap
-  hosts/{admin,ai,backup}/.doco-cd.yml   # which stacks each host runs, plus HOST/HOST_DOMAIN env
+  hosts/{admin,backup}/.doco-cd.yml   # which stacks each host runs, plus HOST/HOST_DOMAIN env
   stacks/<stack>/compose.yaml            # plain Compose files that Renovate reads natively
   stacks/<stack>/*.sops.{env,yml}        # secrets
   .sops.yaml              # recipients chosen by path: each host's key + the operator's
@@ -119,6 +119,12 @@ but can't make it read-only, which is true of any CD tool.
   - point doco-cd at a `deploy` branch that is fast-forwarded by hand.
 
 ## Implementation notes
+
+- **The `ai` LXC (CT 208) is retired.** It is not rebuilt, and hermes, ollama
+  and open-webui are no longer in the repository; the old stack's destroy
+  removes the container. Its app data stays in `/fast/appdata/ai` (bind mount,
+  not deleted) until removed by hand. The references to `ai` and hermes in the
+  design above are historical.
 
 Step 1 is implemented on the `feat/doco-cd` branch. Where it differs from the
 design above:
@@ -208,7 +214,7 @@ What _is_ lost is everything on each container's root disk:
   of the secrets.
 - Move secret values into SOPS from
   `pulumi config --stack homelab --show-secrets`.
-- Use the same CT IDs (202, 208, 213), hostnames and network settings. The
+- Use the same CT IDs (202, 213), hostnames and network settings. The
   container IP comes from the subnet and CT ID, so IPs, DNS targets, router
   rules and syncthing peers stay the same.
 - Keep the containers unprivileged with the default ID mapping, and recreate the
@@ -263,7 +269,7 @@ What _is_ lost is everything on each container's root disk:
   bootstrap.
 - Bring up `admin` first: traefik, then pocket-id, then the rest. Every other
   host's OIDC middleware depends on pocket-id.
-- Then `backup` and `ai`.
+- Then `backup`.
 
 ### Step 5: verify
 
@@ -272,8 +278,7 @@ What _is_ lost is everything on each container's root disk:
 - Services load through traefik, and the existing certificates from
   `/docker/traefik/letsencrypt` are reused (no new ACME orders).
 - OIDC login works.
-- Data is present: syncthing folders, open-webui history, ollama models,
-  pocket-id users, hermes home.
+- Data is present: syncthing folders and pocket-id users.
 - A trivial commit deploys on its own.
 - Killing a container triggers reconciliation.
 

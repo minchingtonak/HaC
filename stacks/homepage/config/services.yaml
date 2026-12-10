@@ -1,33 +1,5 @@
 # Static: lists the stacks in hosts/<host>/.doco-cd.yml. Keep it in step when
 # adding or removing a stack.
-- "ai":
-    - "traefik":
-        href: https://traefik.ai.homelab.akmin.dev
-        icon: "traefik.png"
-        siteMonitor: https://traefik.ai.homelab.akmin.dev
-        widget:
-          type: traefik
-          url: https://traefik.ai.homelab.akmin.dev
-    - "dozzle":
-        href: https://dozzle.ai.homelab.akmin.dev
-        icon: "dozzle.png"
-        siteMonitor: https://dozzle.ai.homelab.akmin.dev
-    - "ollama":
-        href: https://ollama.ai.homelab.akmin.dev
-        icon: "ollama.png"
-        siteMonitor: https://ollama.ai.homelab.akmin.dev
-    - "open-webui":
-        href: https://open-webui.ai.homelab.akmin.dev
-        icon: "open-webui.png"
-        siteMonitor: https://open-webui.ai.homelab.akmin.dev
-    - "hermes":
-        href: https://hermes.ai.homelab.akmin.dev
-        icon: "hermes.png"
-        siteMonitor: https://hermes.ai.homelab.akmin.dev
-    - "hermes-dashboard":
-        href: https://hermes-dashboard.ai.homelab.akmin.dev
-        icon: "hermes-dashboard.png"
-        siteMonitor: https://hermes-dashboard.ai.homelab.akmin.dev
 - "admin":
     - "traefik":
         href: https://traefik.admin.homelab.akmin.dev
