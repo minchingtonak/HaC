@@ -1,19 +1,10 @@
-name: HaC
-description: Defines the infrastructure for my homelab
+name: HaC-platform
+description: Proxmox LXCs for the homelab; doco-cd on each deploys the stacks
 runtime:
   name: nodejs
   options:
     packagemanager: pnpm
-config:
-  pulumi:tags:
-    value:
-      pulumi:template: typescript
 packages:
-  ansible:
-    source: terraform-provider
-    version: 0.12.0
-    parameters:
-      - ansible/ansible
   porkbun:
     source: terraform-provider
     version: 0.12.0

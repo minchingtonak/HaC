@@ -1,6 +1,6 @@
 # Checks only. Nothing here can reach the homelab: doco-cd on each LXC pulls
-# `main` and deploys the stacks, and Pulumi (pulumi/) is run by hand from the
-# LAN. See README.md.
+# `main` and deploys the stacks, and Pulumi is run by hand from the LAN. See
+# README.md.
 name: Validate
 on:
   pull_request:
@@ -36,10 +36,10 @@ jobs:
         run: pnpm install
 
       - name: Typecheck
-        run: pnpm exec tsc --noEmit --skipLibCheck -p .
+        run: pnpm exec tsc --noEmit -p .
 
       - name: Lint TypeScript
-        run: pnpm exec eslint pulumi scripts
+        run: pnpm exec eslint .
 
       - name: Lint YAML
         run: pipx run yamllint stacks hosts/admin hosts/ai hosts/backup .sops.yaml .github

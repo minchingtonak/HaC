@@ -33,119 +33,11 @@
 
   pruneStaleBranches: false,
 
-  // docker:enableMajor preset, this is disabled by default
   packageRules: [
-    { matchPackagePatterns: ["^lavaforge\\.org/"], enabled: false },
     // TypeScript 7 is the native port and no longer ships the JS compiler API.
     // ts-node (which pulumi's nodejs runtime registers) and typescript-eslint
     // both need it, so stay on 6.x until they support the native compiler.
     { matchPackageNames: ["typescript"], allowedVersions: "<7" },
-    {
-      matchPackageNames: ["ghcr.io/linuxserver/jellyfin"],
-      allowedVersions: "<2021",
-    },
-    {
-      matchPackageNames: ["ghcr.io/linuxserver/nzbget"],
-      allowedVersions: "<2021",
-    },
-    {
-      matchPackageNames: ["ghcr.io/linuxserver/qbittorrent"],
-      allowedVersions: "<6",
-    },
-    // hotio lidarr uses non-standard versioning (pr-plugins branch)
-    {
-      matchPackageNames: ["ghcr.io/hotio/lidarr"],
-      versioning: "regex:^(?<compatibility>pr-plugins)-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\.(?<build>\\d+)$",
-      ignoreUnstable: false,
-    },
-    //authentik
-    {
-      matchPackageNames: "docker.io/library/postgres",
-      matchCurrentVersion: "16-alpine",
-      enabled: false,
-    },
-    // dawarich
-    {
-      matchPackageNames: "redis",
-      matchCurrentVersion: "7.4-alpine",
-      enabled: false,
-    },
-    {
-      matchPackageNames: "postgis/postgis",
-      matchCurrentVersion: "17-3.5-alpine",
-      enabled: false,
-    },
-    // docuseal
-    {
-      matchPackageNames: "postgres",
-      matchCurrentVersion: "15",
-      enabled: false,
-    },
-    // endurain
-    {
-      matchPackageNames: "postgres",
-      matchCurrentVersion: "18.0",
-      enabled: false,
-    },
-    // fittrackee
-    {
-      matchPackageNames: "postgis/postgis",
-      matchCurrentVersion: "17-3.5-alpine",
-      enabled: false,
-    },
-    // immich
-    {
-      matchPackageNames: "docker.io/redis",
-      matchCurrentVersion: "6.2-alpine",
-      enabled: false,
-    },
-    {
-      matchPackageNames: "ghcr.io/immich-app/postgres",
-      matchCurrentVersion: "14-vectorchord0.3.0-pgvectors0.2.0",
-      enabled: false,
-    },
-    // komodo
-    {
-      matchPackageNames: "mongo",
-      matchCurrentVersion: "8.0.14",
-      enabled: false,
-    },
-    // paperless-ngx
-    {
-      matchPackageNames: "docker.io/library/redis",
-      matchCurrentVersion: "7",
-      enabled: false,
-    },
-    {
-      matchPackageNames: "docker.io/library/postgres",
-      matchCurrentVersion: "16",
-      enabled: false,
-    },
-    {
-      matchPackageNames: "docker.io/gotenberg/gotenberg",
-      matchCurrentVersion: "8.20",
-      enabled: false,
-    },
-    // ryot
-    {
-      matchPackageNames: "postgres",
-      matchCurrentVersion: "18-alpine",
-      enabled: false,
-    },
-    // tandoor
-    {
-      matchPackageNames: "postgres",
-      matchCurrentVersion: "16-alpine3.22",
-      enabled: false,
-    },
-    // windmill
-    {
-      matchPackageNames: "postgres",
-      matchCurrentVersion: "16",
-      enabled: false,
-    },
-    // your_spotify
-    { matchPackageNames: "mongo", matchCurrentVersion: "6", enabled: false },
   ],
 
   docker: { pinDigests: true },

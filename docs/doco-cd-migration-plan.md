@@ -72,7 +72,7 @@ hac/
 | `provisioners/ansible/configure-tun-access.yaml`                                     | The Proxmox provider's own `device_passthrough` setting for LXCs, if TUN is still needed                                                                                                    |
 | CI Pushover step                                                                     | doco-cd notifications through apprise, as in PaC                                                                                                                                            |
 
-### What gets deleted
+### What gets deleted (done on the branch)
 
 - `libs/templates`
 - `libs/schema`
@@ -84,7 +84,9 @@ hac/
 - `provisioners/`
 - the TOML host files under `hosts/pve` and `hosts/lxc`
 
-That's about 4.7k lines plus one generated SDK. The README bug where replacing a
+Also removed: `index.ts`, the old `Pulumi.yaml`/`Pulumi.homelab.yaml`, the
+`@pulumi/command` patch, the unused dependencies, and Renovate rules for images
+no longer in the repository. That's about 4.7k lines plus one generated SDK. The README bug where replacing a
 container doesn't replace its child resources also goes away, because stacks are
 no longer Pulumi children.
 
@@ -155,7 +157,7 @@ design above:
   syncthing are identical. traefik, dozzle, homepage and hermes differ only by
   the changes listed above, and the OIDC middleware, loggifly config and
   homepage config files are identical once parsed.
-- `pulumi preview -C pulumi -s homelab`: 28 resources to create, no errors.
+- `pulumi preview -s homelab`: 28 resources to create, no errors.
 
 ## Migration plan: destroy and rebuild
 
@@ -235,7 +237,18 @@ What _is_ lost is everything on each container's root disk:
 
 ### Step 3: destroy the old platform (destructive, needs explicit go-ahead)
 
-- Run `pulumi destroy --stack homelab` from a machine on the LAN, not CI.
+- The branch deletes the old program, so destroy from a checkout of the last
+  pre-migration commit (`4e305ee0`, `main` before the merge), from a machine on
+  the LAN, not CI:
+
+  ```bash
+  git worktree add ../hac-old 4e305ee0 && cd ../hac-old && pnpm install
+  pulumi destroy --stack minchingtonak/HaC/homelab
+  ```
+
+  Both projects have a stack called `homelab`, so always give the old one's
+  full name (`HaC`, not `HaC-platform`).
+
 - Before confirming, read the preview. It should only list containers, their
   firewall resources, DNS records, compose stacks, provisioners and remote
   commands. The template file and the app-data directory resources must show as
@@ -271,8 +284,9 @@ containers:
 
 - Run `pulumi destroy` on the new stack. Its container disks hold nothing that
   the repo or `/fast/appdata` doesn't already have.
-- Check out the last commit before the migration and run `pulumi up --stack
-homelab`. The old config is still there, so this recreates the old LXCs and
+- In the `4e305ee0` worktree from step 3, run
+  `pulumi up --stack minchingtonak/HaC/homelab`. The old stack's config is
+  still in Pulumi Cloud and in that commit, so this recreates the old LXCs and
   stacks.
 - If something from an old root disk is missing, restore it from the step 2
   `vzdump` or tarball. If app data was damaged, roll back to the ZFS snapshot.
@@ -281,10 +295,11 @@ homelab`. The old config is still there, so this recreates the old LXCs and
 
 Do this only after step 5 passes on every host.
 
-- Delete the old code listed under "What gets deleted".
-- `pulumi stack rm homelab`. This removes the old config and its secrets, so do
-  it only once the SOPS files are confirmed complete.
-- Delete the `deploy-homelab` workflow, and remove the GitHub secrets
+- `pulumi stack rm minchingtonak/HaC/homelab`. This removes the old config and
+  its secrets (including the homepage widget keys that were not migrated), so
+  do it only once the SOPS files are confirmed complete. Then
+  `git worktree remove ../hac-old`.
+- Remove the GitHub secrets
   (Tailscale OAuth, LXC SSH key, Pulumi passphrase/token if Pulumi is now
   local-only).
 - Drop the step 2 backups and the ZFS snapshot once nothing is missing.
