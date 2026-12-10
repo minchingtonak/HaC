@@ -5,6 +5,7 @@
   // https://nickcunningh.am/blog/how-to-automate-version-updates-for-your-self-hosted-docker-containers-with-gitea-renovate-and-komodo
   extends: [
     "config:recommended",
+    "helpers:pinGitHubActionDigests",
     "github>minchingtonak/HaC//.renovate/labels.json5",
   ],
   dependencyDashboard: true,

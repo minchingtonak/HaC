@@ -1,0 +1,43 @@
+# Stacks doco-cd deploys on the ai LXC, one YAML document each.
+# https://doco.cd/latest/Deploy-Settings/
+#
+# Every document sets HOST/HOST_DOMAIN for compose interpolation. Stacks that
+# join the traefik network depend on traefik, which creates it.
+#
+# doco-cd deploys itself from here too: the doco-cd entry must keep the project
+# name it was bootstrapped with (see pulumi/doco-cd.ts).
+name: doco-cd
+working_dir: stacks/doco-cd
+environment: { HOST: ai, HOST_DOMAIN: ai.homelab.akmin.dev }
+timeout: 120
+---
+name: traefik
+working_dir: stacks/traefik
+environment: { HOST: ai, HOST_DOMAIN: ai.homelab.akmin.dev }
+env_files: [secrets.sops.env]
+---
+name: dozzle
+working_dir: stacks/dozzle
+environment: { HOST: ai, HOST_DOMAIN: ai.homelab.akmin.dev }
+depends_on: [traefik]
+---
+name: ollama
+working_dir: stacks/ollama
+environment: { HOST: ai, HOST_DOMAIN: ai.homelab.akmin.dev }
+depends_on: [traefik]
+# multi-GB image
+timeout: 600
+---
+name: open-webui
+working_dir: stacks/open-webui
+environment: { HOST: ai, HOST_DOMAIN: ai.homelab.akmin.dev }
+depends_on: [traefik]
+timeout: 600
+---
+name: hermes
+working_dir: stacks/hermes
+environment: { HOST: ai, HOST_DOMAIN: ai.homelab.akmin.dev }
+env_files: [secrets.sops.env]
+depends_on: [traefik]
+# hermes-tools installs the agent's toolchain before the agents start
+timeout: 600

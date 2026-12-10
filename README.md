@@ -2,6 +2,71 @@
 
 A homelab infrastructure management system powered by Pulumi that automates the deployment and management of containerized services on Proxmox VE using LXC containers.
 
+> **Migrating.** The Handlebars/TOML/Pulumi-deploys-compose system described
+> below (`index.ts`, `src/`, `libs/`, `hosts/{pve,lxc,stacks}/`,
+> `provisioners/`) is being replaced by the platform in the next section. See
+> [`docs/doco-cd-migration-plan.md`](docs/doco-cd-migration-plan.md). The old
+> code stays until the migration is verified, as the rollback path.
+
+## Platform (doco-cd)
+
+- **Pulumi** (`pulumi/`, project `HaC-platform`, stack `homelab`) creates the
+  unprivileged LXCs, their Proxmox firewall rules and Porkbun DNS records, and
+  bootstraps each host once: Docker from Docker's apt repository, key-only SSH,
+  unattended upgrades, the host's age key, and [doco-cd](https://doco.cd).
+  The hosts are defined in [`pulumi/hosts.ts`](pulumi/hosts.ts).
+- **doco-cd** runs on every LXC, polls `main` of this repository and deploys
+  the stacks listed in `hosts/<host>/.doco-cd.yml` with Docker Compose,
+  including itself. CI never connects to the homelab.
+
+```text
+pulumi/                       # LXCs, firewall, DNS, one-time bootstrap
+hosts/<host>/.doco-cd.yml     # which stacks the host runs, plus HOST/HOST_DOMAIN
+stacks/<stack>/compose.yaml   # plain Compose; ${VAR} from the deploy config
+stacks/<stack>/*.sops.*       # secrets, decrypted by doco-cd at deploy time
+.sops.yaml                    # each stack's secrets are encrypted to its hosts
+```
+
+### Secrets
+
+The repository is public, so stack secrets are committed only as
+[SOPS](https://getsops.io/)/[age](https://age-encryption.org/)-encrypted files.
+Each LXC has its own age key and can only decrypt the stacks it runs.
+
+```bash
+sops edit stacks/traefik/secrets.sops.env   # needs your key in ~/.config/sops/age/keys.txt
+```
+
+Pulumi's own secrets (Proxmox and Porkbun credentials, SSH keys, the hosts' age
+keys) are in `pulumi/Pulumi.homelab.yaml`, encrypted with the stack passphrase.
+
+### Changing stacks
+
+- Edit `stacks/<stack>/` and merge to `main`; each host picks it up within a
+  minute and notifies via Pushover.
+- New stack: add `stacks/<stack>/compose.yaml`, a document in
+  `hosts/<host>/.doco-cd.yml` (with `depends_on: [traefik]` if it joins the
+  traefik network), the host to `.sops.yaml` if it has secrets, and an entry
+  in `stacks/homepage/config/services.yaml`.
+- `node scripts/validate-stacks.mts` renders every deployment the way doco-cd
+  will, without decryption keys. CI runs it, plus lint and a secret scan.
+
+### Changing hosts
+
+Run Pulumi by hand from the LAN; CI holds no homelab credentials.
+
+```bash
+export PULUMI_CONFIG_PASSPHRASE=...
+pulumi preview -C pulumi -s homelab
+pulumi up -C pulumi -s homelab
+```
+
+A new host also needs an age key (`age-keygen`, stored with
+`pulumi config set -C pulumi --secret --path sopsAgeKeys.<host> < key.txt`),
+its public key in `.sops.yaml` followed by `sops updatekeys` on its stacks'
+files, and a `hosts/<host>/.doco-cd.yml`. The bootstrap clones `main`, so that
+file must be merged before `pulumi up`.
+
 ## Features
 
 - Define your entire homelab infrastructure using declarative TOML configuration files

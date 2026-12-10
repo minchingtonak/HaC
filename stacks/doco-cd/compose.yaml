@@ -1,0 +1,64 @@
+# One doco-cd per LXC. Each polls this repository and deploys the stacks in
+# hosts/${HOST}/.doco-cd.yml, itself included. pulumi/doco-cd.ts reads the
+# image, url and reference below to bootstrap it on a fresh host, so this file
+# is the only place to change them.
+services:
+  doco-cd:
+    image: ghcr.io/kimdre/doco-cd:0.140.0@sha256:4c58275c9d9e6f4afd76e7613751eff40698c9dd180fbfb1353f000b074254ce
+    restart: unless-stopped
+    depends_on:
+      apprise:
+        condition: service_healthy
+    environment:
+      TZ: America/New_York
+      SELF_UPDATE_ENABLED: "true"
+      DEPLOY_CONFIG_BASE_DIR: hosts/${HOST:?}/
+      APPRISE_API_URL: http://apprise:8000/notify
+      APPRISE_NOTIFY_URLS_FILE: /run/secrets/apprise_notify_urls
+      APPRISE_NOTIFY_LEVEL: info
+      SOPS_AGE_KEY_FILE: /run/secrets/sops_age_key
+      POLL_CONFIG: |
+        - url: https://github.com/minchingtonak/HaC.git
+          reference: refs/heads/main
+          interval: 60
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /srv/doco-cd/data:/data
+    secrets:
+      - sops_age_key
+      - apprise_notify_urls
+    healthcheck:
+      interval: 10s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+  apprise:
+    image: caronc/apprise:2.4.0@sha256:f45f635d939ec647b5f99a410020ee8fc17eea122290137072d3b5825af0703f
+    restart: unless-stopped
+    environment:
+      TZ: America/New_York
+      APPRISE_STATEFUL_MODE: disabled
+      APPRISE_WORKER_COUNT: 1
+    volumes:
+      - ./apprise-plugins:/plugin:ro
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - -o
+        - /dev/null
+        - http://localhost:8000/status
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+secrets:
+  sops_age_key:
+    # Written by Pulumi from the host's sopsAgeKey config.
+    file: /opt/doco-cd/sops_age_key.txt
+  apprise_notify_urls:
+    # poverlevel://<user_key>@<app_token>
+    file: ./pushover-url.sops.txt

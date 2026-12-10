@@ -1,0 +1,34 @@
+# Stacks doco-cd deploys on the admin LXC, one YAML document each.
+# https://doco.cd/latest/Deploy-Settings/
+#
+# Every document sets HOST/HOST_DOMAIN for compose interpolation. Stacks that
+# join the traefik network depend on traefik, which creates it.
+#
+# doco-cd deploys itself from here too: the doco-cd entry must keep the project
+# name it was bootstrapped with (see pulumi/doco-cd.ts).
+name: doco-cd
+working_dir: stacks/doco-cd
+environment: { HOST: admin, HOST_DOMAIN: admin.homelab.akmin.dev }
+timeout: 120
+---
+name: traefik
+working_dir: stacks/traefik
+environment: { HOST: admin, HOST_DOMAIN: admin.homelab.akmin.dev }
+env_files: [secrets.sops.env]
+---
+name: dozzle
+working_dir: stacks/dozzle
+environment: { HOST: admin, HOST_DOMAIN: admin.homelab.akmin.dev }
+depends_on: [traefik]
+---
+name: pocket-id
+working_dir: stacks/pocket-id
+environment: { HOST: admin, HOST_DOMAIN: admin.homelab.akmin.dev }
+env_files: [secrets.sops.env]
+depends_on: [traefik]
+---
+name: homepage
+working_dir: stacks/homepage
+environment: { HOST: admin, HOST_DOMAIN: admin.homelab.akmin.dev }
+env_files: [secrets.sops.env]
+depends_on: [traefik]

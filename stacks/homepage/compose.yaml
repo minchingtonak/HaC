@@ -1,0 +1,41 @@
+# HOMEPAGE_VAR_* come from secrets.sops.env, which doco-cd decrypts at deploy
+# time; homepage substitutes {{HOMEPAGE_VAR_*}} in its config files. Edit with:
+#   sops edit stacks/homepage/secrets.sops.env
+
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:v2.9.1@sha256:62d91aa40aaa6ce04facb0d378d683f0b1e1b55c5d529153ecf589d87e5fd35e
+    container_name: homepage
+    # ports:
+    #   - 3000:3000
+    volumes:
+      # homepage writes logs and its default config files here, so it stays
+      # out of doco-cd's checkout; the managed files are mounted over it
+      - /docker/homepage:/app/config
+      - ./config/bookmarks.yaml:/app/config/bookmarks.yaml:ro
+      - ./config/services.yaml:/app/config/services.yaml:ro
+      - ./config/settings.yaml:/app/config/settings.yaml:ro
+      - ./config/widgets.yaml:/app/config/widgets.yaml:ro
+      - /var/run/docker.sock:/var/run/docker.sock # (optional) For docker integrations
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: "*"
+      HOMEPAGE_VAR_EDSAC_PBS_URL: ${HOMEPAGE_VAR_EDSAC_PBS_URL:?}
+      HOMEPAGE_VAR_CLOUD_PBS_URL: ${HOMEPAGE_VAR_CLOUD_PBS_URL:?}
+      HOMEPAGE_VAR_SLACK_WEBUI_URL: ${HOMEPAGE_VAR_SLACK_WEBUI_URL:?}
+      HOMEPAGE_VAR_NEXTCLOUD_URL: ${HOMEPAGE_VAR_NEXTCLOUD_URL:?}
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.homepage.rule=Host(`homepage.${HOST_DOMAIN:?}`)
+      - traefik.http.routers.homepage.entrypoints=https
+      - traefik.http.routers.homepage.tls=true
+      - traefik.http.routers.homepage.tls.certresolver=porkbun
+      - traefik.http.routers.homepage.service=homepage
+      - traefik.http.services.homepage.loadbalancer.server.port=3000
+      - traefik.http.routers.homepage.middlewares=oidc-auth@file
+    restart: unless-stopped
+    networks:
+      - traefik
+
+networks:
+  traefik:
+    external: true
