@@ -224,7 +224,7 @@ services:
   # dependency set, so duplicating the toolchain here was never going to be a
   # clean copy anyway.
   hermes-webui:
-    image: ghcr.io/nesquena/hermes-webui:0.52.779@sha256:e360beaf00e9052b9cfea7f3ff2c525212190494a6da65f5624f8c0e8bf44b79
+    image: ghcr.io/nesquena/hermes-webui:0.52.798@sha256:672947404b85db078345c4ad3b3e3d0d3c0050362a303ebd23ff3e5165f8a61b
     container_name: hermes-webui
     depends_on:
       hermes-agent:
