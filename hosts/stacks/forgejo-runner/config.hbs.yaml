@@ -1,0 +1,22 @@
+runner:
+  # Serialize jobs: the LXC has 4 vCPU and 8 GiB, so concurrent Node.js image
+  # builds would contend for the same resources.
+  capacity: 1
+  labels:
+    - docker:docker://ghcr.io/catthehacker/ubuntu:js-24.04@sha256:1062d5cef6188e784cfb08ebdf6f56c1d26592178350f7759326fca9f2d46411
+
+cache:
+  # Persist dependency caches across runner container recreations.
+  dir: /data/cache
+
+container:
+  # Mount the host's Docker socket into job containers so workflows can run
+  # `docker build`. This LXC is dedicated to CI.
+  docker_host: automount
+
+server:
+  connections:
+    forgejo:
+      url: https://forgejo.item.fyi/
+      uuid: "{{SECRET_FORGEJO_RUNNER_UUID}}"
+      token: "{{SECRET_FORGEJO_RUNNER_TOKEN}}"

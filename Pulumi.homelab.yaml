@@ -127,3 +127,7 @@ config:
     secure: v1:k2FsjbafHnMRGBuH:yJ60Mww5YqexbT9ZghGyzL0SaxY3/12kaIL/JxJgCK8/UhNtQ34TAuoLsk1/Wc64roGUNUA2RKuNCXjXej8=
   lxc#ai#hermes:HERMES_OPENROUTER_API_KEY:
     secure: v1:RfP6Wo9fYKLtQIwp:iuyBQyPLtiFMDcglE2+LlSMFj/6mgZrnbBTyERKUPtgb8glqAou5oqXzrohWuXnpvSqJVL++JCYPMDmQgSFLkPa/9dXIjxHZQ49m0u32FOcpvlQCjvz2Q2Y=
+  lxc#ci#forgejo-runner:SECRET_FORGEJO_RUNNER_UUID:
+    secure: v1:2Q3MB5Q1rcVuTRSk:OUks46BUq3zRHAPmX3srt8UAkQQfa8ogUs9F3RfbkzRTxmsqwvnaZuSNF3lAP/fNrwUZeg==
+  lxc#ci#forgejo-runner:SECRET_FORGEJO_RUNNER_TOKEN:
+    secure: v1:hG4fFbR1YChUGoSD:MTUL7MH5zJ2eazb+lPRQ8rD2WMt5Fif/BWCv+XUR0I3yzRtvAfpgjzbURSmWXHVP20pFNrbQsa0=
