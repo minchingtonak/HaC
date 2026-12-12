@@ -7,7 +7,7 @@ dozzle = {}
 forgejo-runner = {}
 
 [cpu]
-cores = 4
+cores = 8
 
 [memory]
 dedicated = 8192
