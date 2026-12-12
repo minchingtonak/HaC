@@ -190,7 +190,10 @@ export class ComposeStack extends pulumi.ComponentResource {
           },
           {
             parent: this,
-            dependsOn: this.deleteStackFolder,
+            dependsOn: [
+              this.deleteStackFolder,
+              ...Object.values(this.processedTemplateCopies),
+            ],
             hooks: {
               afterCreate: [ComposeStack.checkForMissingVariables],
               afterUpdate: [ComposeStack.checkForMissingVariables],
