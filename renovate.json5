@@ -3,7 +3,10 @@
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   // https://emmer.dev/blog/keep-docker-base-images-updated-with-renovate
   // https://nickcunningh.am/blog/how-to-automate-version-updates-for-your-self-hosted-docker-containers-with-gitea-renovate-and-komodo
-  extends: ["config:recommended"],
+  extends: [
+    "config:recommended",
+    "github>minchingtonak/HaC//.renovate/labels.json5",
+  ],
   dependencyDashboard: true,
   dependencyDashboardTitle: "Renovate Dashboard",
 

@@ -7,6 +7,30 @@
 - name: infra diff
   color: "6F7C00"
   description: infrastructure changes detected by Pulumi
+- name: renovate/container
+  color: "027fa0"
+  description: Container image update
+- name: renovate/github-action
+  color: "027fa0"
+  description: GitHub Action update
+- name: renovate/helm
+  color: "027fa0"
+  description: Helm chart update
+- name: renovate/npm
+  color: "027fa0"
+  description: npm package update
+- name: type/digest
+  color: "ffc300"
+  description: Image digest-only update
+- name: type/patch
+  color: "e4b400"
+  description: Patch version bump
+- name: type/minor
+  color: "d09000"
+  description: Minor version bump
+- name: type/major
+  color: "ee0701"
+  description: Major version bump
 - name: triage/merge-now
   color: "0e8a16"
   description: Routine update; release notes and changed paths support manual merge
