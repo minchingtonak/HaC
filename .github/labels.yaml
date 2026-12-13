@@ -1,0 +1,21 @@
+- name: do not merge
+  color: "DF0B32"
+  description: ""
+- name: duplicate
+  color: "cfd3d7"
+  description: This issue or pull request already exists
+- name: infra diff
+  color: "6F7C00"
+  description: infrastructure changes detected by Pulumi
+- name: triage/merge-now
+  color: "0e8a16"
+  description: Routine update; release notes and changed paths support manual merge
+- name: triage/read-first
+  color: "fb8500"
+  description: Human review or verification needed before merge
+- name: triage/hold
+  color: "b60205"
+  description: Evidence is missing, contradictory, or indicates an upstream blocker
+- name: triage/error
+  color: "d4c5f9"
+  description: Agent triage failed; inspect the Dagu child run before retrying
