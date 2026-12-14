@@ -6,8 +6,6 @@ services:
   homepage:
     image: ghcr.io/gethomepage/homepage:v2.10.0@sha256:4bc3722255a9265326a963ec0897fd4281a3431f7506e0b4f72dd51187f2242f
     container_name: homepage
-    # ports:
-    #   - 3000:3000
     volumes:
       # homepage writes logs and its default config files here, so it stays
       # out of doco-cd's checkout; the managed files are mounted over it
@@ -16,7 +14,7 @@ services:
       - ./config/services.yaml:/app/config/services.yaml:ro
       - ./config/settings.yaml:/app/config/settings.yaml:ro
       - ./config/widgets.yaml:/app/config/widgets.yaml:ro
-      - /var/run/docker.sock:/var/run/docker.sock # (optional) For docker integrations
+      - /var/run/docker.sock:/var/run/docker.sock
     environment:
       HOMEPAGE_ALLOWED_HOSTS: "*"
       HOMEPAGE_VAR_EDSAC_PBS_URL: ${HOMEPAGE_VAR_EDSAC_PBS_URL:?}

@@ -1,5 +1,4 @@
-# Static: lists the stacks in hosts/<host>/.doco-cd.yml. Keep it in step when
-# adding or removing a stack.
+# Keep in sync with hosts/<host>/.doco-cd.yml when adding or removing stacks.
 - "admin":
     - "traefik":
         href: https://traefik.admin.homelab.akmin.dev

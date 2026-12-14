@@ -3,11 +3,7 @@ import * as path from "node:path";
 import * as pulumi from "@pulumi/pulumi";
 import * as command from "@pulumi/command";
 
-/**
- * doco-cd's own compose file. The bootstrap runs the same image against the
- * same repository and reference, so this file is the only place to change
- * them.
- */
+// Source of the image and poll settings used by the bootstrap.
 const COMPOSE_FILE = path.join(
   __dirname,
   "..",
@@ -37,10 +33,6 @@ export interface DocoCdArgs {
  * Prepares a fresh LXC for Docker and bootstraps doco-cd on it. From then on
  * doco-cd deploys every stack in hosts/<hostname>/.doco-cd.yml from git,
  * itself included, so Pulumi never deploys containers.
- *
- * Every step is idempotent: the command re-runs when this script, the age key
- * or doco-cd's image or repository change, and apart from rewriting the key
- * and converging host packages that is a no-op once doco-cd is running.
  */
 export class DocoCd extends pulumi.ComponentResource {
   public readonly bootstrap: command.remote.Command;

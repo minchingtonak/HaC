@@ -1,6 +1,4 @@
-# pnpm 11 replaced onlyBuiltDependencies with this map and matches entries
-# against the full dependency id, so the local file: SDK must be listed with
-# its spec or its postinstall (which compiles bin/index.js) is skipped.
+# Keep the local SDK's file: spec so pnpm approves its postinstall build.
 allowBuilds:
   "@pulumi/command": true
   "@pulumi/porkbun@file:sdks/porkbun": true

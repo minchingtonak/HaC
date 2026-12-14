@@ -20,7 +20,6 @@ export const hostIp = (host: Host) => `${PVE.subnet}.${host.id}`;
 
 export interface Host {
   hostname: string;
-  /** CT ID, and the last octet of the host's IP */
   id: number;
   description: string;
   cores: number;

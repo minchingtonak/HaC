@@ -12,8 +12,6 @@ services:
       ENCRYPTION_KEY: ${ENCRYPTION_KEY:?}
       PUID: "0"
       PGID: "0"
-    # ports:
-    #   - 1411:1411
     volumes:
       - "/docker/pocket-id:/app/data"
     healthcheck:

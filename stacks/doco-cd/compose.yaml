@@ -1,7 +1,5 @@
-# One doco-cd per LXC. Each polls this repository and deploys the stacks in
-# hosts/${HOST}/.doco-cd.yml, itself included. pulumi/doco-cd.ts reads the
-# image, url and reference below to bootstrap it on a fresh host, so this file
-# is the only place to change them.
+# Runs on every LXC and deploys hosts/${HOST}/.doco-cd.yml. The Pulumi
+# bootstrap reads this file's image, repository, and reference.
 services:
   doco-cd:
     image: ghcr.io/kimdre/doco-cd:0.140.0@sha256:4c58275c9d9e6f4afd76e7613751eff40698c9dd180fbfb1353f000b074254ce
@@ -57,7 +55,7 @@ services:
 
 secrets:
   sops_age_key:
-    # Written by Pulumi from the host's sopsAgeKey config.
+    # Written by Pulumi from sopsAgeKeys.<host>.
     file: /opt/doco-cd/sops_age_key.txt
   apprise_notify_urls:
     # poverlevel://<user_key>@<app_token>

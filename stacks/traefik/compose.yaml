@@ -20,7 +20,6 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - /docker/traefik/letsencrypt:/letsencrypt
       - /docker/traefik:/etc/traefik
-      - ./auth-token-middleware.yml:/etc/traefik/dynamic/auth-token-middleware.yml:ro
       - ./skip-verify-transport.yml:/etc/traefik/dynamic/skip-verify-transport.yml:ro
     configs:
       - source: oidc-middleware
@@ -28,12 +27,11 @@ services:
     environment:
       PORKBUN_API_KEY: ${PORKBUN_API_KEY:?}
       PORKBUN_SECRET_API_KEY: ${PORKBUN_SECRET_API_KEY:?}
-    command: # traefik.yml (static) configuration goes below
+    command:
       - --api=true
       - --api.dashboard=true
       - --api.debug=true
       - --log.level=debug
-      # - --log.filePath=/etc/traefik/traefik.log
       - --entrypoints.http.address=:80
       - --entrypoints.http.http.encodedCharacters.allowEncodedSlash=true
       - --entrypoints.http.http.encodedCharacters.allowEncodedBackSlash=true
@@ -59,22 +57,17 @@ services:
       - --experimental.plugins.oidc-authentication.version=v0.17.0
       - --certificatesresolvers.porkbun.acme.email=${ACME_EMAIL:?}
       - --certificatesresolvers.porkbun.acme.storage=/letsencrypt/acme.json
-      - --certificatesresolvers.porkbun.acme.caserver=https://acme-v02.api.letsencrypt.org/directory # prod
-      # - --certificatesresolvers.porkbun.acme.caserver=https://acme-staging-v02.api.letsencrypt.org/directory # staging
+      - --certificatesresolvers.porkbun.acme.caserver=https://acme-v02.api.letsencrypt.org/directory
       - --certificatesresolvers.porkbun.acme.dnschallenge.provider=porkbun
       - --certificatesresolvers.porkbun.acme.dnschallenge.resolvers=1.1.1.1:53,1.0.0.1:53 # use public DNS servers for the check to avoid having to wait for the records to propagate to your router
-      # - --certificatesresolvers.porkbun.acme.dnschallenge.disablepropagationcheck=true # uncomment this if you have issues pulling certificates through cloudflare, By setting this flag to true disables the need to wait for the propagation of the TXT record to all authoritative name servers.
-      # - --certificatesresolvers.porkbun.acme.dnschallenge.delayBeforeCheck=60s # uncomment along with disablePropagationCheck if needed to ensure the TXT record is ready before verification is attempted
-    labels: # dynamic configuration
+
+    labels:
       - traefik.enable=true
-      # misc
       - traefik.http.middlewares.traefik-https-redirect.redirectscheme.scheme=https
       - traefik.http.middlewares.sslheader.headers.customrequestheaders.X-Forwarded-Proto=https
-      # http
       - traefik.http.routers.traefik.entrypoints=http
       - traefik.http.routers.traefik.middlewares=traefik-https-redirect
       - traefik.http.routers.traefik.rule=Host(`traefik.${HOST_DOMAIN:?}`)
-      # https
       - traefik.http.routers.traefik-secure.entrypoints=https
       - traefik.http.routers.traefik-secure.rule=Host(`traefik.${HOST_DOMAIN:?}`)
       - traefik.http.routers.traefik-secure.tls=true
@@ -83,18 +76,10 @@ services:
       - traefik.http.routers.traefik-secure.tls.domains[0].sans=*.${HOST_DOMAIN:?}
       - traefik.http.routers.traefik-secure.service=api@internal
       - traefik.http.routers.traefik-secure.middlewares=oidc-auth@file
-      #
       - "loggifly.monitor=true"
       - "loggifly.attach_logfile=true"
-      # Match " ERR " but exclude lines containing ":22000" (syncthing port logs)
-      # Pattern: ^(?!.*:22000).* ERR
-      #   ^             - Start of line
-      #   (?!.*:22000)  - Negative lookahead: fail if ":22000" appears anywhere in the line
-      #   .*            - Match any characters
-      #    ERR          - Match the literal string " ERR " (with spaces)
+      # Match errors, excluding syncthing's :22000 log noise.
       - "loggifly.keywords.0.regex=^(?!.*:22000).* ERR "
-      # v2: title_template replaces notification_title (Jinja2); a static title
-      # keeps Jinja2 braces out of this file
       - "loggifly.keywords.0.title_template=${HOST:?}#traefik - error"
       - "loggifly.keywords.0.container_action=restart"
       - "loggifly.keywords.0.container_action_cooldown=60"
@@ -104,10 +89,6 @@ services:
   loggifly:
     image: ghcr.io/clemcer/loggifly:v2.2.0@sha256:f6732f8a0aa1d75bf091d90c7fefa6a3df485b4365a1bfc0c517d0eadaeda5eb
     container_name: traefik-loggifly
-    # It is recommended to run the container as the same UID/GID as the owner of your docker socket to avoid running as root.
-    # But you can also just comment out the user line and run as root.
-    # You can check the socket permissions with `ls -n /var/run/docker.sock`
-    # user: "0:996"
     read_only: true
     environment:
       TZ: America/New_York
@@ -142,18 +123,16 @@ configs:
                 BypassAuthenticationRule: "PathRegexp(`/api`) || PathRegexp(`^/\\d+/`) || PathPrefix(`/rest`) || PathPrefix(`/auth`) || PathPrefix(`/share`) || PathPrefix(`/jsonrpc`) || PathPrefix(`/v1.Backrest`) || PathPrefix(`/notify`)"
   loggifly:
     content: |
-      # https://clemcer.github.io/LoggiFly/guide/migrate-to-v2
       version: 2
       global:
+        # LoggiFly requires at least one keyword and one container rule.
         keywords:
-          # loggifly requires at least one keyword to be defined
           - keyword: reallylongkeywordthatwillnevermatchanything
         defaults:
-          # v1 defaulted to notification_cooldown: 5; v2 defaults to 0 (spam)
+          # Seconds between repeated triggers.
           trigger_cooldown: 5
       containers:
         rules:
-          # loggifly requires at least one rule to be defined
           - container_name: "${HOST:?}-dummy-container"
       notifications:
         apprise:

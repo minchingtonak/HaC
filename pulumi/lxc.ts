@@ -15,10 +15,7 @@ export interface LxcArgs {
 /**
  * An unprivileged Debian LXC with nesting for Docker, its Proxmox firewall,
  * and `<hostname>.homelab.<zone>` plus wildcard DNS records pointing at it.
- *
- * Docker runs under the default AppArmor profile, which PVE ≥ 9.1 relaxed
- * enough for nested runc (CVE-2025-52881 fallout); the old `unconfined`
- * override is deliberately gone.
+ * Requires PVE ≥ 9.1 for Docker under the default AppArmor profile.
  */
 export class Lxc extends pulumi.ComponentResource {
   public readonly container: proxmox.ct.Container;
