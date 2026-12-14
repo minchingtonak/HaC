@@ -18,6 +18,9 @@ services:
       APPRISE_NOTIFY_BODY_TEMPLATE: |
         {{ .DefaultBody }}
         host: ${HOST:?}
+        {{ if .ChangedServices }}
+        changed services: {{ range $$i, $$service := .ChangedServices }}{{ if $$i }}, {{ end }}{{ $$service }}{{ end }}
+        {{ end }}
       SOPS_AGE_KEY_FILE: /run/secrets/sops_age_key
       POLL_CONFIG: |
         - url: https://github.com/minchingtonak/HaC.git
