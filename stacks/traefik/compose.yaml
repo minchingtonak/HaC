@@ -76,27 +76,8 @@ services:
       - traefik.http.routers.traefik-secure.tls.domains[0].sans=*.${HOST_DOMAIN:?}
       - traefik.http.routers.traefik-secure.service=api@internal
       - traefik.http.routers.traefik-secure.middlewares=oidc-auth@file
-      - "loggifly.monitor=true"
-      - "loggifly.attach_logfile=true"
-      # Match errors, excluding syncthing's :22000 log noise.
-      - "loggifly.keywords.0.regex=^(?!.*:22000).* ERR "
-      - "loggifly.keywords.0.title_template=${HOST:?}#traefik - error"
-      - "loggifly.keywords.0.container_action=restart"
-      - "loggifly.keywords.0.container_action_cooldown=60"
     networks:
       - traefik
-
-  loggifly:
-    image: ghcr.io/clemcer/loggifly:v2.2.0@sha256:f6732f8a0aa1d75bf091d90c7fefa6a3df485b4365a1bfc0c517d0eadaeda5eb
-    container_name: traefik-loggifly
-    environment:
-      TZ: America/New_York
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-    configs:
-      - source: loggifly
-        target: /config/config.yaml
-    restart: unless-stopped
 
 configs:
   oidc-middleware:
@@ -120,23 +101,6 @@ configs:
                 # /jsonrpc - nzbget's API route
                 # /notify - apprise API
                 BypassAuthenticationRule: "PathRegexp(`/api`) || PathRegexp(`^/\\d+/`) || PathPrefix(`/rest`) || PathPrefix(`/auth`) || PathPrefix(`/share`) || PathPrefix(`/jsonrpc`) || PathPrefix(`/v1.Backrest`) || PathPrefix(`/notify`)"
-  loggifly:
-    content: |
-      version: 2
-      global:
-        # LoggiFly requires at least one keyword and one container rule.
-        keywords:
-          - keyword: reallylongkeywordthatwillnevermatchanything
-        defaults:
-          # Seconds between repeated triggers.
-          trigger_cooldown: 5
-      containers:
-        rules:
-          - container_name: "${HOST:?}-dummy-container"
-      notifications:
-        apprise:
-          # Any Apprise-compatible URL (https://github.com/caronc/apprise/wiki)
-          url: "${LOGGIFLY_APPRISE_URL:?}"
 
 # Created here and joined by every other stack on the host as an external
 # network, which is why each host's deploy config makes those stacks depend on
