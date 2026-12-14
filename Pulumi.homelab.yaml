@@ -5,6 +5,8 @@ config:
       secure: v1:ItrnVuD45neGXCdM:JJTOmqb5R8AOo95CqzcDWbEu84eOTlC7nGtFzZforDFXwldHvUM2Afoe6I9up5wxM3dpn+dJKoqo8D+gE2tX3ZUanD8VKJWULK+yUED+b33wvP3GNXrERu7AMCx+hzIeWGWCWBVzEqFAqhqf4AAsqqYAIAtLnht/pNShhpXOLrevOjujobKPchIgxtiAoCbbrcxxQ5PJxcaVqOdibzMyMd7sTb1Ti4+Z3TzXHuSxahFzRXkGbYkFtoEf2cS66KAZtgzJqIE3P60Qz8HQ
     backup:
       secure: v1:OFZMz7QbrbA9swqc:FT01Vm5tGZsBQwpIRnHLuUO8NXpDH5MTtP85rNTDehRFwAVIvtmgmJFyJxF1H5m/ynOcgoRIQUklP7GspwJqyRtgnAbKT5W5E7YaMta9HWdHg1g07e+IzFyilcAqgxlMS5nUHVy2ctm6KyE1+W+jjwf8cM2qHFn/Td8/hqeUxuuYJmH8B12fDydDC5qoHDrw72VreTdYCRXTCPa6co4mFDyx0Y3hH8CquEBjdNpapWUOZZNu7C7Dy0r5pvT7nWgXCF16G0v/z9w1/ikV
+    ci:
+      secure: v1:/NtvCmErtT1ln+Zu:wdGdFjecqaLz0TAFrj1a2XPB8ZDWN0BJepTkjDC0wGikGNxMU43rSaaOTBAhdMRP4CAXfAqCybhLh3UgT5hoGqjHphoXp7JnHqbxrec3lZ/z/Z9PWYDYGYZfa3zv9VIEmuXxxlnvm7mVbRXB/WsQE/iHW/cTpb7YUJKymKuRmEOZqdEOpZ7rbhXBYV9WBaOjXG0GioRQdwIadlw5W7iuZqEzMJ0kl447n/IW7m7QkMKYKHpoAcjXENwlcH6Ux7J/S72ryBoi7BPPLE1/
   HaC-platform:pveUsername:
     secure: v1:LDnPZ2IFk5ZL5mFd:PzakWPA9h4ieT7ewzPIteyMLoHcu/Ed1
   HaC-platform:pvePassword:
