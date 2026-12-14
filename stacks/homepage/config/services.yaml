@@ -36,3 +36,15 @@
         href: https://syncthing.backup.homelab.akmin.dev
         icon: "syncthing.png"
         siteMonitor: https://syncthing.backup.homelab.akmin.dev
+- "ci":
+    - "traefik":
+        href: https://traefik.ci.homelab.akmin.dev
+        icon: "traefik.png"
+        siteMonitor: https://traefik.ci.homelab.akmin.dev
+        widget:
+          type: traefik
+          url: https://traefik.ci.homelab.akmin.dev
+    - "dozzle":
+        href: https://dozzle.ci.homelab.akmin.dev
+        icon: "dozzle.png"
+        siteMonitor: https://dozzle.ci.homelab.akmin.dev

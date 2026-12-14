@@ -1,0 +1,19 @@
+name: doco-cd
+working_dir: stacks/doco-cd
+environment: { HOST: ci, HOST_DOMAIN: ci.homelab.akmin.dev }
+timeout: 120
+---
+name: traefik
+working_dir: stacks/traefik
+environment: { HOST: ci, HOST_DOMAIN: ci.homelab.akmin.dev }
+env_files: [secrets.sops.env]
+---
+name: dozzle
+working_dir: stacks/dozzle
+environment: { HOST: ci, HOST_DOMAIN: ci.homelab.akmin.dev }
+depends_on: [traefik]
+---
+name: forgejo-runner
+working_dir: stacks/forgejo-runner
+environment: { HOST: ci, HOST_DOMAIN: ci.homelab.akmin.dev }
+env_files: [secrets.sops.env]

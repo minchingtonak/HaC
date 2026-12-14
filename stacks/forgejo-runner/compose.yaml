@@ -1,0 +1,52 @@
+# FORGEJO_RUNNER_UUID and FORGEJO_RUNNER_TOKEN come from secrets.sops.env,
+# which doco-cd decrypts at deploy time. Edit it with:
+#   sops edit stacks/forgejo-runner/secrets.sops.env
+
+services:
+  forgejo-runner:
+    image: data.forgejo.org/forgejo/runner:13.3.0@sha256:99467ac759767c1e47088d766dc452d70a64cd737b077e9a374cf97927c2f015
+    container_name: forgejo-runner
+    restart: unless-stopped
+    # The runner creates job containers on the host daemon, so it needs the
+    # Docker socket, which only root can open.
+    user: root
+    # Host networking lets job containers reach the actions cache, which the
+    # runner advertises on its outbound IP.
+    network_mode: host
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /docker/forgejo-runner:/data
+    configs:
+      - source: runner
+        target: /etc/runner/config.yaml
+    command:
+      - /bin/forgejo-runner
+      - --config
+      - /etc/runner/config.yaml
+      - daemon
+
+configs:
+  runner:
+    content: |
+      runner:
+        # Serialize jobs: concurrent Node.js image builds would contend for the
+        # LXC's CPU and memory.
+        capacity: 1
+        labels:
+          - docker:docker://ghcr.io/catthehacker/ubuntu:js-24.04@sha256:1062d5cef6188e784cfb08ebdf6f56c1d26592178350f7759326fca9f2d46411
+
+      cache:
+        # Persist dependency caches across runner container recreations.
+        dir: /data/cache
+
+      container:
+        # Mount the host's Docker socket into job containers so workflows can run
+        # `docker build`. This LXC is dedicated to CI.
+        docker_host: automount
+
+      server:
+        connections:
+          forgejo:
+            url: https://forgejo.item.fyi/
+            uuid: "${FORGEJO_RUNNER_UUID:?}"
+            token: "${FORGEJO_RUNNER_TOKEN:?}"

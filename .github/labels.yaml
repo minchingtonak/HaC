@@ -4,9 +4,6 @@
 - name: duplicate
   color: "cfd3d7"
   description: This issue or pull request already exists
-- name: infra diff
-  color: "6F7C00"
-  description: infrastructure changes detected by Pulumi
 - name: renovate/container
   color: "027fa0"
   description: Container image update

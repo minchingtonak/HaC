@@ -99,4 +99,14 @@ export const HOSTS: Host[] = [
       accept("udp", "21027", "syncthing-local-discovery"),
     ],
   },
+  {
+    hostname: "ci",
+    id: 214,
+    description: "Forgejo Actions runner for Node.js container image builds",
+    cores: 8,
+    memory: 8192,
+    swap: 4096,
+    disk: 64,
+    mounts: [appData("ci")],
+  },
 ];
