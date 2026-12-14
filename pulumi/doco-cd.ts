@@ -65,13 +65,8 @@ X11Forwarding no
 AllowAgentForwarding no
 EOF
 sshd -t
-# Debian 13 uses SSH socket activation; restarting the service directly can
-# leave sshd unable to bind the listening socket.
-if systemctl is-active --quiet ssh.service; then
-  systemctl reload ssh.service
-else
-  systemctl restart ssh.socket
-fi
+# Debian 13 activates SSH through ssh.socket. Reloading or restarting the
+# service here can make it fail to bind; the reboot below applies this config.
 
 getent group void-access >/dev/null || groupadd -g ${VOID_ACCESS_GID} void-access
 usermod -aG void-access root
@@ -119,6 +114,10 @@ docker run --rm \\
   -e POLL_CONFIG='- url: ${repoUrl}
   reference: ${reference}' \\
   '${image}' apply-self --bootstrap
+
+# Apply the SSH hardening after doco-cd is deployed. Detach the reboot so this
+# command can finish; Docker's restart policies bring the stacks back up.
+nohup sh -c 'sleep 2; systemctl reboot' >/dev/null 2>&1 &
 `;
 
     this.bootstrap = new command.remote.Command(
