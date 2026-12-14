@@ -11,11 +11,6 @@ services:
     ports:
       - "80:80"
       - "443:443"
-      - "25565:25565" # minecraft-25565-tcp
-      - "6881:6881" # qbittorrent-6881-tcp
-      - "22000:22000" # syncthing-sync-22000-tcp
-      - "22000:22000/udp" # syncthing-sync-quic-22000-udp
-      - "50300:50300" # slskd-listen-50300-tcp
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - /docker/traefik/letsencrypt:/letsencrypt
@@ -43,12 +38,6 @@ services:
       - --entrypoints.https.address=:443
       - --entrypoints.http.http.redirections.entrypoint.to=https
       - --entrypoints.http.http.redirections.entrypoint.scheme=https
-      - --entrypoints.ssh-222-tcp.address=:222
-      - --entrypoints.qbittorrent-6881-tcp.address=:6881
-      - --entrypoints.syncthing-sync-22000-tcp.address=:22000
-      - --entrypoints.syncthing-sync-quic-22000-udp.address=:22000/udp
-      - --entrypoints.minecraft-25565-tcp.address=:25565/tcp
-      - --entrypoints.slskd-listen-50300-tcp.address=:50300
       - --providers.docker.endpoint=unix:///var/run/docker.sock
       - --providers.docker.exposedByDefault=false
       - --providers.file.directory=/etc/traefik/dynamic # Enable file provider for dynamic config
