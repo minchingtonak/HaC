@@ -95,10 +95,7 @@ EOF
   apt_get install -y docker-ce docker-ce-cli containerd.io
 fi
 
-if [ -n "$(docker ps -aq --filter label=com.docker.compose.project=doco-cd)" ]; then
-  echo 'doco-cd is already deployed and updates itself from git'
-  exit 0
-fi
+if [ -z "$(docker ps -aq --filter label=com.docker.compose.project=doco-cd)" ]; then
 
 # Clones the repository, deploys every stack in the host's deploy config once
 # and exits, leaving a doco-cd container that manages itself.
@@ -114,6 +111,9 @@ docker run --rm \\
   -e POLL_CONFIG='- url: ${repoUrl}
   reference: ${reference}' \\
   '${image}' apply-self --bootstrap
+else
+  echo 'doco-cd is already deployed and updates itself from git'
+fi
 
 # Apply the SSH hardening after doco-cd is deployed. Detach the reboot so this
 # command can finish; Docker's restart policies bring the stacks back up.

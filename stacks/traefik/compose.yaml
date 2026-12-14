@@ -89,7 +89,6 @@ services:
   loggifly:
     image: ghcr.io/clemcer/loggifly:v2.2.0@sha256:f6732f8a0aa1d75bf091d90c7fefa6a3df485b4365a1bfc0c517d0eadaeda5eb
     container_name: traefik-loggifly
-    read_only: true
     environment:
       TZ: America/New_York
     volumes:
