@@ -112,5 +112,9 @@ export const HOSTS: Host[] = [
     swap: 4096,
     disk: 64,
     mounts: [appData("ci")],
+    firewallRules: [
+      accept("tcp", "51000", "forgejo actions cache"),
+      accept("tcp", "51001", "forgejo actions cache proxy"),
+    ],
   },
 ];

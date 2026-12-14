@@ -36,6 +36,9 @@ configs:
           - docker:docker://ghcr.io/catthehacker/ubuntu:js-24.04@sha256:1062d5cef6188e784cfb08ebdf6f56c1d26592178350f7759326fca9f2d46411
 
       cache:
+        # Fixed ports let the Proxmox firewall allow job-container cache traffic.
+        port: 51000
+        proxy_port: 51001
         # Persist dependency caches across runner container recreations.
         dir: /data/cache
 
