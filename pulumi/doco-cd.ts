@@ -65,7 +65,13 @@ X11Forwarding no
 AllowAgentForwarding no
 EOF
 sshd -t
-systemctl try-reload-or-restart ssh
+# Debian 13 uses SSH socket activation; restarting the service directly can
+# leave sshd unable to bind the listening socket.
+if systemctl is-active --quiet ssh.service; then
+  systemctl reload ssh.service
+else
+  systemctl restart ssh.socket
+fi
 
 getent group void-access >/dev/null || groupadd -g ${VOID_ACCESS_GID} void-access
 usermod -aG void-access root
