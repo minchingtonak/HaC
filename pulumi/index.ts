@@ -41,6 +41,8 @@ const template = new proxmox.download.File(
   { provider: proxmoxProvider, retainOnDelete: true },
 );
 
+const bootstraps: pulumi.Resource[] = [];
+
 export const hosts = Object.fromEntries(
   HOSTS.map((host) => {
     const lxc = new Lxc(host.hostname, {
@@ -52,7 +54,7 @@ export const hosts = Object.fromEntries(
       porkbunProvider,
     });
 
-    new DocoCd(`${host.hostname}-doco-cd`, {
+    const docoCd = new DocoCd(`${host.hostname}-doco-cd`, {
       hostname: host.hostname,
       ip: lxc.ip,
       sshPrivateKey,
@@ -65,7 +67,22 @@ export const hosts = Object.fromEntries(
       }),
       dependsOn: [lxc.container, lxc.firewallRules],
     });
+    bootstraps.push(docoCd.bootstrap);
 
     return [host.hostname, lxc.ip];
   }),
+);
+
+// Enable only the guest firewalls; the Proxmox host firewall stays disabled.
+// The default policies preserve current host and forwarding behavior.
+new proxmox.network.Firewall(
+  "cluster-firewall",
+  {
+    enabled: true,
+    ebtables: true,
+    forwardPolicy: "ACCEPT",
+    inputPolicy: "ACCEPT",
+    outputPolicy: "ACCEPT",
+  },
+  { provider: proxmoxProvider, dependsOn: bootstraps },
 );
