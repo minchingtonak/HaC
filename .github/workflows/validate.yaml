@@ -1,0 +1,58 @@
+# Checks only. Nothing here can reach the homelab: doco-cd on each LXC pulls
+# `main` and deploys the stacks, and Pulumi is run by hand from the LAN. See
+# README.md.
+name: Validate
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+        with:
+          version: 12.28.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "26.14.0"
+          cache: "pnpm"
+          cache-dependency-path: ./pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Typecheck
+        run: pnpm exec tsc --noEmit -p .
+
+      - name: Lint TypeScript
+        run: pnpm exec eslint .
+
+      - name: Lint YAML
+        run: pipx run yamllint stacks hosts .sops.yaml .github
+
+      # every deployment in hosts/*/.doco-cd.yml renders, and every *.sops.*
+      # file is encrypted
+      - name: Validate stacks
+        run: node scripts/validate-stacks.mts
+
+      - name: Scan for secrets
+        run: |
+          for path in pulumi stacks hosts scripts; do
+            docker run --rm -v "$PWD:/repo:ro" \
+              ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+              dir --no-banner --redact "/repo/$path"
+          done

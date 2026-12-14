@@ -1,9 +1,3 @@
-build
-coverage
-
 sdks/
 
 pnpm-lock.yaml
-
-# stack-specific ignores, for when prettier gets confused
-hosts/stacks/homepage/**/services.hbs.yaml

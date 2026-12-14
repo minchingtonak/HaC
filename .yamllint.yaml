@@ -1,0 +1,17 @@
+# yamllint settings for this repository's YAML.
+extends: default
+rules:
+  # digest-pinned images, traefik rules and explanatory comments run long;
+  # wrapping them hurts readability more than it helps
+  line-length: disable
+  # no file here uses explicit `---` document starts, except the multi-document
+  # doco-cd deploy configs
+  document-start: disable
+  comments:
+    min-spaces-from-content: 1
+  # prettier pads flow mappings: { HOST: admin }
+  braces:
+    max-spaces-inside: 1
+  # GitHub Actions' `on:` key
+  truthy:
+    check-keys: false

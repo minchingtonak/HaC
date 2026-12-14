@@ -15,6 +15,6 @@
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true
   },
-  "include": ["index.ts", "src/**/*", "scripts/**/*"],
+  "include": ["pulumi/**/*", "scripts/**/*"],
   "exclude": ["node_modules"]
 }

@@ -1,0 +1,27 @@
+services:
+  dozzle:
+    image: amir20/dozzle:v11.4.3@sha256:244f218c876d6ed766277e71a537f34bfb2c01829e1927737e3673a8327deeb8
+    container_name: dozzle
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - DOZZLE_ENABLE_ACTIONS=true
+      # Shell access grants root-equivalent control of containers.
+      - DOZZLE_ENABLE_SHELL=false
+      - DOZZLE_NO_ANALYTICS
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.dozzle.rule=Host(`dozzle.${HOST_DOMAIN:?}`)
+      - traefik.http.routers.dozzle.entrypoints=https
+      - traefik.http.routers.dozzle.tls=true
+      - traefik.http.routers.dozzle.tls.certresolver=porkbun
+      - traefik.http.routers.dozzle.service=dozzle
+      - traefik.http.services.dozzle.loadbalancer.server.port=8080
+      - traefik.http.routers.dozzle.middlewares=oidc-auth@file
+    networks:
+      - traefik
+
+networks:
+  traefik:
+    external: true

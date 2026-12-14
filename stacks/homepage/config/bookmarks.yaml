@@ -1,0 +1,45 @@
+# {{HOMEPAGE_VAR_*}} values come from the container environment (see compose.yaml)
+- homelab:
+    - router web ui:
+        - icon: unifi.svg
+          href: https://192.168.1.1
+    - pve web ui:
+        - icon: proxmox.png
+          href: "https://192.168.20.89:8006"
+    - edsac pbs:
+        - abbr: PBS
+          href: "{{HOMEPAGE_VAR_EDSAC_PBS_URL}}"
+    - cloud pbs:
+        - abbr: PBS
+          href: "{{HOMEPAGE_VAR_CLOUD_PBS_URL}}"
+    - home labs slack:
+        - icon: slack.png
+          href: "{{HOMEPAGE_VAR_SLACK_WEBUI_URL}}"
+    - home labs pushover:
+        - icon: pushover.png
+          href: https://client.pushover.net
+    - pangolin:
+        - icon: pangolin.png
+          href: https://pangolin.minch.zone
+- etc:
+    - HaC Github:
+        - abbr: HaC
+          href: https://github.com/minchingtonak/HaC
+    - pulumi cloud homelab:
+        - abbr: Pu
+          href: https://app.pulumi.com/minchingtonak/HaC/homelab/updates
+    - slack api:
+        - icon: slack.png
+          href: https://api.slack.com/apps/
+    - nextcloud:
+        - icon: nextcloud.png
+          href: "{{HOMEPAGE_VAR_NEXTCLOUD_URL}}"
+    - healthchecksio:
+        - icon: healthchecks.png
+          href: https://healthchecks.io
+    - pushover:
+        - icon: pushover.png
+          href: https://pushover.net
+    - z.ai:
+        - abbr: Z
+          href: https://z.ai/manage-apikey/coding-plan/personal/usage

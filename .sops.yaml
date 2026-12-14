@@ -1,0 +1,23 @@
+# Which age keys can decrypt each stack's secrets (stacks/**/*.sops.{env,txt}).
+# Each LXC has its own key, which Pulumi installs from the sopsAgeKeys config of
+# the pulumi/ stack so doco-cd can decrypt at deploy time; a stack's secrets are
+# encrypted only to the hosts that run it (see hosts/<host>/.doco-cd.yml), plus
+# the operator's key for `sops edit`.
+#
+# After changing recipients, run `sops updatekeys <file>` on every matching file.
+keys:
+  - &operator age1whm4tsad6ku4u4sdhnaa54tklt8hd9fzvelwem86pxfs9hzk0pjskru2jj
+  - &admin age1mm5gqq4xzkyjsdug58vfkmvvq08wzssae3e42rzncmn6804vdavsuykn42
+  - &ci age1pg66ftkjmvv49aj5hmztw7575antl3nqa70k0psqw8x2vtaar5zqjvv9tl
+  - &backup age12422320e3hxys3542mkehwr5uuv8s5ynhlrtznsf3h64s0yxqaesa4hhz8
+creation_rules:
+  # every host
+  - path_regex: ^stacks/(doco-cd|traefik)/.+\.sops\.(env|txt)$
+    key_groups:
+      - age: [*operator, *admin, *backup, *ci]
+  - path_regex: ^stacks/(homepage|pocket-id)/.+\.sops\.(env|txt)$
+    key_groups:
+      - age: [*operator, *admin]
+  - path_regex: ^stacks/forgejo-runner/.+\.sops\.(env|txt)$
+    key_groups:
+      - age: [*operator, *ci]

@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=none
+# Keep in sync with hosts/<host>/.doco-cd.yml when adding or removing stacks.
+- "admin":
+    - "traefik":
+        href: https://traefik.admin.homelab.akmin.dev
+        icon: "traefik.png"
+        siteMonitor: https://traefik.admin.homelab.akmin.dev
+        widget:
+          type: traefik
+          url: https://traefik.admin.homelab.akmin.dev
+    - "dozzle":
+        href: https://dozzle.admin.homelab.akmin.dev
+        icon: "dozzle.png"
+        siteMonitor: https://dozzle.admin.homelab.akmin.dev
+    - "pocket-id":
+        href: https://pocket-id.admin.homelab.akmin.dev
+        icon: "pocket-id.png"
+        siteMonitor: https://pocket-id.admin.homelab.akmin.dev
+    - "homepage":
+        href: https://homepage.admin.homelab.akmin.dev
+        icon: "homepage.png"
+        siteMonitor: https://homepage.admin.homelab.akmin.dev
+- "backup":
+    - "traefik":
+        href: https://traefik.backup.homelab.akmin.dev
+        icon: "traefik.png"
+        siteMonitor: https://traefik.backup.homelab.akmin.dev
+        widget:
+          type: traefik
+          url: https://traefik.backup.homelab.akmin.dev
+    - "dozzle":
+        href: https://dozzle.backup.homelab.akmin.dev
+        icon: "dozzle.png"
+        siteMonitor: https://dozzle.backup.homelab.akmin.dev
+    - "syncthing":
+        href: https://syncthing.backup.homelab.akmin.dev
+        icon: "syncthing.png"
+        siteMonitor: https://syncthing.backup.homelab.akmin.dev
+- "ci":
+    - "traefik":
+        href: https://traefik.ci.homelab.akmin.dev
+        icon: "traefik.png"
+        siteMonitor: https://traefik.ci.homelab.akmin.dev
+        widget:
+          type: traefik
+          url: https://traefik.ci.homelab.akmin.dev
+    - "dozzle":
+        href: https://dozzle.ci.homelab.akmin.dev
+        icon: "dozzle.png"
+        siteMonitor: https://dozzle.ci.homelab.akmin.dev

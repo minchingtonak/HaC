@@ -1,133 +1,22 @@
-encryptionsalt: v1:La9ewCKaH1M=:v1:gGxhP+gJa+ava6K3:01DP1sSJVBgXXyvdrsmPjb+wDq7NTw==
+encryptionsalt: v1:yDDOmxKa9O8=:v1:CHO5URWYlPDw//Fe:DqeEFgA96RxHgOWSWb7aEBB0Idk9Zw==
 config:
-  global:TIMEZONE: America/New_York
-  # homelab pve
-  pve#homelab:SECRET_CONTAINER_ROOT_PASSWORD:
-    secure: v1:ZJ92yyCqUP+gpGJe:ddDt5e1UcePAFSUNGp7oJjlqK4to
-  pve#homelab:SECRET_CONTAINER_SSH_PUBLIC_KEY:
-    secure: v1:F/wRFOKg518nkP7I:6mnkDvY2woOeG0g9mqsxGsdIVzbAIAmi1n89PAymWeGvmouRnFGEC0EpzAIxf6LwBxsbT4zmlY05SK37xLhW4zAF+GIiTRKepMQ4Te0mFoFupI5Kq02JruSHYb8zFWdR20at6j+z0QVrMBhv
-  # pulumi config set --secret homelab-pve:lxcPrivateSshKey -- '-----BEGIN OPENSSH PRIVATE KEY-----....'
-  pve#homelab:SECRET_CONTAINER_SSH_PRIVATE_KEY:
-    secure: v1:Gvh1GdBO1YBpztNy:VFos5hyLijW3XoPXf/4+hqGBzRztgyz1uXCofM6WdUHi9yPXmmIlEdHcsm0W4w/B5ld5h+J7RFt/mDBSyMdipAuOspFQcGcXASSmVe+a/hJ0W/bQ1giwsN4PYw/E9hfiTez6SNtgAMHQOgG8UHvRjD+uZSr3PqsI3JZzIGan40yzVJxe5OTKkhcuTKbnJxIj1o1ljhoS8tF32sffz0HgWePvzusrpzOF8GSrTXfrWx3TBn7dE2HN9HbilWC90aaa52qasXDumMdFuJVikLVVIvMY1GZIKf0Yjan8J0riVChhwdcXk0xRMWquafqkAsgFajyLraol0gia9KXDGpzGMGp4mBvq+HNtWSceMdmp2OelD0YACpSnUJHsgNvr9dPqWDr5QtEKVguNOALI1YN3lR6VyCpujKUJIKd3lf53XatHWq8GmyYZdAXdP+g22Qc/b+hEF0x/7xiHP7QDRLVcgwaNwe2BM7okJ38qv7CTSKhCxU+8E8g3wEm4uBjUmGKJkvex1sUv8mIcZEjKiArxSfYZwAEajCiEQy+eYYkx
-  pve#homelab:SECRET_USERNAME:
-    secure: v1:0Misa7AjGbv6pgG8:935A2yNp0Wg+8fhzurcPkVotrLLvO5N9
-  pve#homelab:SECRET_PASSWORD:
-    secure: v1:GbPQcKh46iarDfCr:T4TFcWEZPQltXrTmcnfLm2q+0QKq78LPuYo=
-  pve#homelab:SECRET_SSH_USER:
-    secure: v1:r6aGEWaBvTh7Y/8R:PVR12CF9g69Lsy1MbD7haionF5c=
-  pve#homelab:SECRET_CONTAINER_SSH_USER:
-    secure: v1:t0CJNIKtQfZ2bgqm:eB/opz+Ok5B/i/VbMvRw/Rg4/OY=
-  pve#homelab:SECRET_PORKBUN_API_KEY:
-    secure: v1:qMaJLBiVmzRWZw12:x479dbNr4EjTlUOHEBpzcfST7vkd7OT67mIRb26cfjI/mu8gJLrKgWuxLoUAaXFyUUZdGaEplbDcwIGrvr4HvxC1PKiORpL52CIg7gu/hhk65lS3
-  pve#homelab:SECRET_PORKBUN_SECRET_KEY:
-    secure: v1:TqZQHjN3ohTCSVm+:WWk6kKjKgi9xh8DLBpp4JRL790y32eWa6I/DYze/i+dvN6dXRNL60rFPniFKV6uk4PmGbvMCzilKyDFW2iqxnNLmz9XclgjoR26mAyBhp2SxSFhI
-  # traefik global
-  traefik:SECRET_PORKBUN_API_KEY:
-    secure: v1:qMaJLBiVmzRWZw12:x479dbNr4EjTlUOHEBpzcfST7vkd7OT67mIRb26cfjI/mu8gJLrKgWuxLoUAaXFyUUZdGaEplbDcwIGrvr4HvxC1PKiORpL52CIg7gu/hhk65lS3
-  traefik:SECRET_PORKBUN_SECRET_API_KEY:
-    secure: v1:TqZQHjN3ohTCSVm+:WWk6kKjKgi9xh8DLBpp4JRL790y32eWa6I/DYze/i+dvN6dXRNL60rFPniFKV6uk4PmGbvMCzilKyDFW2iqxnNLmz9XclgjoR26mAyBhp2SxSFhI
-  traefik:SECRET_ACME_EMAIL:
-    secure: v1:m7HfBcH/6BQpNaVt:YiUVsRksYvTgMvzLqQRUHulFKOHOZXpLpZvM/So=
-  traefik:SECRET_DASHBOARD_CREDENTIALS:
-    secure: v1:aa25tD89mZWe4xmC:2nwTF58I51T0oKH52cdWLcHfsrAW87XFdex9bCobX/hAoIKultlUwq6WB7odz82sr6j4zavf9zpztxzqx3ZNHJbX4iUnAeg7mrSyPOFSeIMSWg==
-  traefik:SECRET_OIDC_CLIENT_ID:
-    secure: v1:kae4HktMsjSen68I:8rPKPaZLnv3jLA2oM/FpmY4xDPFxFQYI46UEBHBrsz3gEbkhiFgBdafY+tgjQLrNgF+2Rw==
-  traefik:SECRET_OIDC_CLIENT_SECRET:
-    secure: v1:eucsGh3YtFvyK4Lg:mTdV7e+ybQd0yHVbP/VgyjH3NIq/q47ERRYP+McIbNOHNdOTZ4j9CGzPZMwkw5cx
-  traefik:SECRET_OIDC_MIDDLEWARE_SECRET:
-    secure: v1:rmEFiMK6HEmWFjly:tXvkKa3JnAfaikhCSZ4khwu/xwKaXHfWGmE12feIea+guA5eQNetN3vmsp00r8n+
-  # OIDC global
-  oidc:PROVIDER_URL: https://{{{domainForApp "pocket-id" hostname="admin"}}}
-  # dozzle global
-  dozzle:SECRET_ADMIN_EMAIL:
-    secure: v1:3tBP2U6rb5s5dFxt:PtbIK5ixChRsG5TJIXzuYdDhoiGgJiuDjZCg9Zbvcw==
-  dozzle:SECRET_ADMIN_NAME:
-    secure: v1:tMQPJSabwVBN5e5D:MnlzNXOPWw5tpsyVJTlmfN5Xs0Jk
-  dozzle:SECRET_ADMIN_PASSWORD:
-    secure: v1:IiZyTmntx50ts2Zv:2pIeeVPS++VrnTz+mlG6Ok2ecjv0JnGaSYJRMdtxUWGA4g87c8U9tqmWXSfigkVozoX1bRrm0MPXFJv1ZA3smbhyEJaJ2liTRvCCSA==
-  # loggifly global
-  loggifly:SECRET_PUSHOVER_TOKEN:
-    secure: v1:EYiXHSWiTzeyUybO:tiG7hT7DT3wmfICOyiYw3UVdAK9pp32A5uPf9Tt7t7JCPHI2KD/SJScOeOn5vQ==
-  # pushover global
-  pushover:SECRET_USER_TOKEN:
-    secure: v1:gmPZz6jkhxu/feyP:49BPolhAhkOUODGZlFWXlDz3vqGAF8zSY/ILhjVyD3lVd9F6caoyen6H2YOfhw==
-  # admin
-  lxc#admin#homepage:SECRET_JELLYFIN_API_KEY:
-    secure: v1:uqGGAqLhLWUdx3+R:QT5rQMMIBUhkr4A1EUrCi2xhdmUMFvX9Srbb7aHFAnhzI8U0PPl/U779stnmAuS+
-  lxc#admin#homepage:SECRET_IMMICH_API_KEY:
-    secure: v1:lp4auliCGNf6VjUE:CL2JM6S7jzmILxnO3211UvB191Em5Dm7s+MpkQLHoQyUcHc/IdBe3BEy5WnY8ihnnghRc75i9iVY5KM=
-  lxc#admin#homepage:SECRET_JELLYSEERR_API_KEY:
-    secure: v1:Vaa55qDCwBiM0EkM:5ED/Xznd7JKBBtsNc7sSayfI2LckX/unfHPeg5DxCjUu9UgchgWZrRGxTaw/GNhd2iozU+wSw98Cq/pYoHLOvCpboYmHvhPvRhtd5eTRuYrp15ko
-  lxc#admin#homepage:SECRET_TAILSCALE_API_KEY:
-    secure: v1:DA7tuLwRhgvny7G0:Z0JJUuzIOabH1q9D2UbfaP6S7064w2T7pHvuEAPYCuUIYdYTaA89kdBt778K1alG11p8vDh2aORgepqQwN55Qz+AWhUiIvNNFLyojA==
-  lxc#admin#homepage:SECRET_TAILSCALE_DEVICE_ID:
-    secure: v1:dqN6stIt3ZVU3fem:HFvnzhAnwJvN/7CJWsJ6prvC2TptY6NCsoO+ebhQSu1T
-  lxc#admin#homepage:SECRET_EDSAC_PBS_URL:
-    secure: v1:OmCyirQiLhMDNDqq:5dthHnq1PwW9J+5yakMXaZPWdjYIq0UBsKFgklnvB1ZdMc6xLqMsQNjG
-  lxc#admin#homepage:SECRET_CLOUD_PBS_URL:
-    secure: v1:VVq9lruV1qEC+o/Y:kOEYDJVxy+3KD6xAgaXPZlHYZLPP3mcRo9lxQzg6mscCPhk+wUz785HPqtO3we7L/QU4eylQtY0=
-  lxc#admin#homepage:SECRET_SLACK_WEBUI_URL:
-    secure: v1:mRoTt3uNsivE9mYD:LXztsdtoGTI47vEI2VdknDRSm1ENN8zzTdb8HhZxWZV6vB5/HG1KYSP73AVyqQPc1ATPuVVR7H8=
-  lxc#admin#homepage:SECRET_PAPERLESS_USERNAME:
-    secure: v1:eFf1FQuC62QFebjs:jqNEVbD8gBQGBo5TefZ2Y9YZKgD6
-  lxc#admin#homepage:SECRET_PAPERLESS_PASSWORD:
-    secure: v1:/7JpioZbJm8soca3:jxEbpFz88YOZAu98f1/88FhjzBywRXSrtezVUwuji+/0CMbd
-  lxc#admin#homepage:SECRET_NEXTCLOUD_URL:
-    secure: v1:odTUK2LH3vqyGTTj:OWfJ+DqxTpOkEAjEXTomWRvF2C4UbzCIUONLxnqLr4xTzY0kNwODQ/QxfNBq+Uc=
-  lxc#admin#homepage:SECRET_AUDIOBOOKSHELF_API_KEY:
-    secure: v1:5GDkUhk7D4b8u09W:N7gx/fSwTdajKpw1T/u25xGvr0khdCpNrVCg+HDBVcesHSCM/KmZnA+UfVog36EjD4Oc82VSD9oJ6OiemFHiwvIshbTxw99gO1t9z7rgg8onYzeIg1HsKqHEBeZOLp7eU20JrxIp/IfrFJiGOdhMKo+c04WcuTEGT1qY1X2wA+bWOhBHzQ6ehPoXBILjXVSS4m1m3/yE+/JeLB5XjGdXQKTz4zhCPYhS9UjC33gTyYCZG0CZmk8Y1xgM5WE3XJfnQyiiAm2XQUHNfqXIrHbtjmO5Z0NW353XZQPjxBRm0QVCjxtuH18MO1OEDKAJimo=
-  lxc#admin#homepage:SECRET_BACKREST_USERNAME:
-    secure: v1:aNlLdTaodZCzawWw:jebOPu+KpfwQN/N2bzdCM3M/i3n9
-  lxc#admin#homepage:SECRET_BACKREST_PASSWORD:
-    secure: v1:DND+JfdnX++c3mQ1:GE068LcoUaSk+I706+OVFqQ+hhBxYnlpC2vLWUbQb7Niz379
-  lxc#admin#homepage:SECRET_GITEA_API_TOKEN:
-    secure: v1:5KfmwGGoaOyBKL5s:Zuk9MOw1lx6DfNBCX2c70GNrPqT840ddFyNUDHRkzWWjOZGwatk72+m+NFqDDrE6K2PfT6Vtvj0=
-  lxc#admin#homepage:SECRET_MEALIE_API_TOKEN:
-    secure: v1:C7SNLy5ogHYXtrOT:85BPPgDrutFBJN5UGatLmPmHA4a8dIDnooH5o9SqM96ifq4RUmNutunijsMnznd9TDHRwUuwPsynr7vPRJvBHnA7fib9rsc0qx2qmIkHBiCWIcRvdsJbVX1dlf4JZ0zCiXhb9WxZHSEcpMj6Rh93qhGOUlh/nxNWmBxc5GvZFVB+ukax9FlZXVjWUYhjQMWALSaxs606iOv5gHmMaUp1rFDtkD5EAAVIVVIdY4OcG/N1glu2E223IOteAICQdjSz9WQoS0y4lA8eRvM6zhqxo5/SXlpIDm+7SUQGwpqmfEA4L6qtK20sAfRlkIKvRVkX4W5Uq0gr7BucNghlr6SxuISRwv6knUmX5FGv3qMZpuBav0QUcQ==
-  lxc#admin#homepage:SECRET_NAVIDROME_USERNAME:
-    secure: v1:7JfkaZCcDCng579A:U4LxFBBapLtmI15JPaWxjPJkrD/w
-  lxc#admin#homepage:SECRET_NAVIDROME_TOKEN:
-    secure: v1:d3PpejzMl7YEwbr5:oarJnPqS6HoAJNkHq/3SYP51ar28bQyu/93k+6KtcRgw3vW4ww+CToFR4LEswaBN
-  lxc#admin#homepage:SECRET_NAVIDROME_SALT:
-    secure: v1:NmJEAkCmoZGmfRHX:Mi2zws0UGFNS2uTC1XZjFRHmbIWzYqwKKxMd8mb0PTI=
-  lxc#admin#homepage:SECRET_NZBGET_USERNAME:
-    secure: v1:rva27jNG90PjqeaE:d0mq/t0zO4Fsy70NV0torKXt1VCc
-  lxc#admin#homepage:SECRET_NZBGET_PASSWORD:
-    secure: v1:75vNLpxZQKwl1NOu:CsgWV5Of9oibVRGNFGEQMdw=
-  lxc#admin#homepage:SECRET_SLSKD_API_KEY:
-    secure: v1:aoV+4I3byA9PZK+m:8rg8TmAjacreWhPvvNUniSx9ds41PS0wyZa+dD23szDVfsiq8+qOcwH/+e7/Yqa7/6WMX5mPbmXNV7MEWNnslhsQonhG5KoTwA+97y8l+ls=
-  lxc#admin#homepage:SECRET_WALLOS_API_KEY:
-    secure: v1:aws4TYDWrB9UVxRT:dub+Xq4RrauOdGTkZkIBG4IIeiT2T2RiJC6YNTS+WOP8ZNl3WSDtbt9A04G0Zp1ric4PydT7EFs8Lncs6S/VtmQ+A092DeHfIfRUzf8Heag=
-  lxc#admin#homepage:SECRET_BAZARR_API_KEY:
-    secure: v1:oQK015JyY5B9+P5X:bKUykDQJmVLneqT4EkNm9YXkQ3rmiC3qABu0wofE39gL3lBYRTf3zm+nb2I/hrf4
-  lxc#admin#homepage:SECRET_PROWLARR_API_KEY:
-    secure: v1:O9oK7eeUI7jQL6l5:ipSbUpHGvTMROUqu+c+AQ2+tgWn/tUkU6Uogp8RxFkiEtigi9xHXsate/GVPHMUH
-  lxc#admin#homepage:SECRET_QBITTORRENT_USERNAME:
-    secure: v1:KJQH1U4s4i1odR4T:xhhLKwzvjPJxMjHIydCStqcsD2MI
-  lxc#admin#homepage:SECRET_QBITTORRENT_PASSWORD:
-    secure: v1:jg6wteqnqhXa7ltz:KkAX2v2UEM2j4h9AKfkjYidcWf7v/D+PmHYxvWM1W6U/w2vo
-  lxc#admin#homepage:SECRET_RADARR_API_KEY:
-    secure: v1:OxODTWdhy6WBuEBl:DWCv4tBSS7vgD6k2YzpoCgAeZ+idoTw+f207czvb1sF50MqskLXqVoGRAVqaYjS5
-  lxc#admin#homepage:SECRET_SABNZBD_API_KEY:
-    secure: v1:QkZ0ABSC7J3ym1XL:a+ywy7Rme8Huqftj6mJWBDa/sqXLwrCGl7vUTLDkM3bu7v4cmsrvI3fGRXFgYF5Z
-  lxc#admin#homepage:SECRET_SONARR_API_KEY:
-    secure: v1:m/vA/9Wc4hSntzRX:+eD4l/+8jELSnPfGMHXFlxXkMYnKK7ThoWjoEirpebZ2de5yrl58IC0mobBSKXLV
-  lxc#admin#homepage:SECRET_LIDARR_API_KEY:
-    secure: v1:cLjsKKn5oITaNJQz:pzEp+35UocZzkfQEARKsizx4M4iFTHpdvo+TxNyCIjkg3Hfog/aKFyZUC4+iraLo
-  lxc#admin#homepage:SECRET_YOUR_SPOTIFY_TOKEN:
-    secure: v1:KwttXGbRHvKgLL4w:VPVxFmym/TbBWSxRcho3kQlg/VCF7M93XTPAeDfg6+ZZTYZYL3jOX+frT51BRBHm+dBu8g==
-  lxc#admin#pocket-id:SECRET_ENCRYPTION_KEY:
-    secure: v1:wzP6B4YNoNuX5q3D:ZFsDC+0PvR2rwcgc/uZGFhtJWb8gQI1Q1S1H3OIFVZ4ZFplBPHikIUSe6Fr4pfdT7QarYCxvwFee1oe2
-  # ai
-  lxc#ai#hermes:HERMES_API_SERVER_KEY:
-    secure: v1:xhozDiUfUYx5YRS8:FKHJZsZiD6L97wZf6Zu9AaRc8yilrYoCQsr6nOQIwm28zfkbcy2bcBQAJBkmw082phZlKJB94mu89OarqwWrlgzscxerZHHCwqYNS47aD+g=
-  lxc#ai#hermes:HERMES_GH_TOKEN:
-    secure: v1:uGzwAFx2cAlGJ/RY:MiKIqTymf+OOVcZvY0msKkGAaIQEdb/qZ+T4iObD3V0lGu53voYOSDiMpeRoBe+NujOphl/3/akahMROkkwteefZHY+2uGTkh2OOi/QQP7zkbpyFW3PcLQrJA957OHefBwAfL96IX4kyMnBztQ==
-  lxc#ai#hermes:HERMES_TELEGRAM_BOT_TOKEN:
-    secure: v1:k2FsjbafHnMRGBuH:yJ60Mww5YqexbT9ZghGyzL0SaxY3/12kaIL/JxJgCK8/UhNtQ34TAuoLsk1/Wc64roGUNUA2RKuNCXjXej8=
-  lxc#ai#hermes:HERMES_OPENROUTER_API_KEY:
-    secure: v1:RfP6Wo9fYKLtQIwp:iuyBQyPLtiFMDcglE2+LlSMFj/6mgZrnbBTyERKUPtgb8glqAou5oqXzrohWuXnpvSqJVL++JCYPMDmQgSFLkPa/9dXIjxHZQ49m0u32FOcpvlQCjvz2Q2Y=
-  lxc#ci#forgejo-runner:SECRET_FORGEJO_RUNNER_UUID:
-    secure: v1:2Q3MB5Q1rcVuTRSk:OUks46BUq3zRHAPmX3srt8UAkQQfa8ogUs9F3RfbkzRTxmsqwvnaZuSNF3lAP/fNrwUZeg==
-  lxc#ci#forgejo-runner:SECRET_FORGEJO_RUNNER_TOKEN:
-    secure: v1:hG4fFbR1YChUGoSD:MTUL7MH5zJ2eazb+lPRQ8rD2WMt5Fif/BWCv+XUR0I3yzRtvAfpgjzbURSmWXHVP20pFNrbQsa0=
+  HaC-platform:sopsAgeKeys:
+    admin:
+      secure: v1:ItrnVuD45neGXCdM:JJTOmqb5R8AOo95CqzcDWbEu84eOTlC7nGtFzZforDFXwldHvUM2Afoe6I9up5wxM3dpn+dJKoqo8D+gE2tX3ZUanD8VKJWULK+yUED+b33wvP3GNXrERu7AMCx+hzIeWGWCWBVzEqFAqhqf4AAsqqYAIAtLnht/pNShhpXOLrevOjujobKPchIgxtiAoCbbrcxxQ5PJxcaVqOdibzMyMd7sTb1Ti4+Z3TzXHuSxahFzRXkGbYkFtoEf2cS66KAZtgzJqIE3P60Qz8HQ
+    backup:
+      secure: v1:OFZMz7QbrbA9swqc:FT01Vm5tGZsBQwpIRnHLuUO8NXpDH5MTtP85rNTDehRFwAVIvtmgmJFyJxF1H5m/ynOcgoRIQUklP7GspwJqyRtgnAbKT5W5E7YaMta9HWdHg1g07e+IzFyilcAqgxlMS5nUHVy2ctm6KyE1+W+jjwf8cM2qHFn/Td8/hqeUxuuYJmH8B12fDydDC5qoHDrw72VreTdYCRXTCPa6co4mFDyx0Y3hH8CquEBjdNpapWUOZZNu7C7Dy0r5pvT7nWgXCF16G0v/z9w1/ikV
+    ci:
+      secure: v1:/NtvCmErtT1ln+Zu:wdGdFjecqaLz0TAFrj1a2XPB8ZDWN0BJepTkjDC0wGikGNxMU43rSaaOTBAhdMRP4CAXfAqCybhLh3UgT5hoGqjHphoXp7JnHqbxrec3lZ/z/Z9PWYDYGYZfa3zv9VIEmuXxxlnvm7mVbRXB/WsQE/iHW/cTpb7YUJKymKuRmEOZqdEOpZ7rbhXBYV9WBaOjXG0GioRQdwIadlw5W7iuZqEzMJ0kl447n/IW7m7QkMKYKHpoAcjXENwlcH6Ux7J/S72ryBoi7BPPLE1/
+  HaC-platform:pveUsername:
+    secure: v1:LDnPZ2IFk5ZL5mFd:PzakWPA9h4ieT7ewzPIteyMLoHcu/Ed1
+  HaC-platform:pvePassword:
+    secure: v1:ywkSn3YCTb9QzFcR:TG9NsD8ryAKsyt3PFbDAypxZ0qDrfBSczzM=
+  HaC-platform:containerRootPassword:
+    secure: v1:CDX/Uhs8Y6QJQPph:+OTkXmDYpmC1vW18EHNumyhlD3fo
+  HaC-platform:sshPublicKey: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFtr9NJjTHo6HRVuV8T3ZvWVdlv17RAPZ5Rz5j5Jh+SZ akmin@WITCH
+  HaC-platform:sshPrivateKey:
+    secure: v1:nd5kTryn9vomdpEb:nAy7e3B+eCXok7KI9DPoT8P0Bqpg/irpHppw/BssT45g8hsQwqdkVsBdBADqRMgKEQSnfz4KSIx1W0a0I9K/k6OyHShtlQfHQVNk03UWmUuZ5fzYdm27MmMTD+nbAaecJiA9Av3Sjl8/rBRxLLeNbB3KQbB1IavicOUvYFLujxuo7QaNzKViFcyUJHoNHKeHJjA3pWslW3cY/t81hcIEOlg1oB54ubaKt0t9NcFyiKRMKjVZ5/wogZSYMbGlOQk8uuyxqJO4PCXZDLy6wHmeu+wb5aMErzq88wlFxT8aDHKHyDlZAUpmXsqbgXJHpIhyk+z5y9z/kyp/VdaJZ72VsVZVfiw8HLPvi2VR3PwRkaxY7IvBgDnkkBWpfoJIejdbjT610TuWjimCwUdWaYN/YbpHV7tsDtc/2p6fUTNw5h32hyQjmOCJVkD7kJ3F0nP8r40y298hBgDG89BaosZFEwo9VomUw8MUQ1kbDX7l6ZOrG698xTFWQgAzz6UTOd7IRikNoOxIm7DbUeVWzTQNE97a37C2Z2DVdEdZdwUp
+  HaC-platform:porkbunApiKey:
+    secure: v1:+haBtHmJEjySCWug:tVYMlCAhBvIdbXZFnqfKqKYqnNpp+89hq/UYJQyMIrSkQealWtkleq3MsyOzRpHoXvwQ5a5iDnXlqmRc0SQZfoltm+ETTqgSF/+/CVKw2OzabHLA
+  HaC-platform:porkbunSecretKey:
+    secure: v1:NfnsyghKYu9UiWUa:xlNNBxCnrlqlZJ3UvesT7SbutidkMGObfLmNknn8M1CuTR++7ThwWbjsFXF5zlHenk4CWOuW9pCIFTaLtHk93KEY4+Y41mqyXBdralxW36DjmvhC

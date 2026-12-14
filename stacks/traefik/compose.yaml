@@ -1,0 +1,147 @@
+# Runs on every host. ${HOST} and ${HOST_DOMAIN} come from the host's deploy
+# config (hosts/<host>/.doco-cd.yml); the remaining variables come from
+# secrets.sops.env, which doco-cd decrypts at deploy time. Edit it with:
+#   sops edit stacks/traefik/secrets.sops.env
+
+services:
+  traefik:
+    image: traefik:v3.8.1@sha256:e7db1d52872c35deece0a5094549bd49ff8f63f940b88b92b9fc6a48a80c729a
+    container_name: traefik
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "25565:25565" # minecraft-25565-tcp
+      - "6881:6881" # qbittorrent-6881-tcp
+      - "22000:22000" # syncthing-sync-22000-tcp
+      - "22000:22000/udp" # syncthing-sync-quic-22000-udp
+      - "50300:50300" # slskd-listen-50300-tcp
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /docker/traefik/letsencrypt:/letsencrypt
+      - /docker/traefik:/etc/traefik
+      - ./skip-verify-transport.yml:/etc/traefik/dynamic/skip-verify-transport.yml:ro
+    configs:
+      - source: oidc-middleware
+        target: /etc/traefik/dynamic/oidc-middleware.yml
+    environment:
+      PORKBUN_API_KEY: ${PORKBUN_API_KEY:?}
+      PORKBUN_SECRET_API_KEY: ${PORKBUN_SECRET_API_KEY:?}
+    command:
+      - --api=true
+      - --api.dashboard=true
+      - --api.debug=true
+      - --log.level=debug
+      - --entrypoints.http.address=:80
+      - --entrypoints.http.http.encodedCharacters.allowEncodedSlash=true
+      - --entrypoints.http.http.encodedCharacters.allowEncodedBackSlash=true
+      - --entrypoints.http.http.encodedCharacters.allowEncodedNullCharacter=true
+      - --entrypoints.http.http.encodedCharacters.allowEncodedSemicolon=true
+      - --entrypoints.http.http.encodedCharacters.allowEncodedPercent=true
+      - --entrypoints.http.http.encodedCharacters.allowEncodedQuestionMark=true
+      - --entrypoints.http.http.encodedCharacters.allowEncodedHash=true
+      - --entrypoints.https.address=:443
+      - --entrypoints.http.http.redirections.entrypoint.to=https
+      - --entrypoints.http.http.redirections.entrypoint.scheme=https
+      - --entrypoints.ssh-222-tcp.address=:222
+      - --entrypoints.qbittorrent-6881-tcp.address=:6881
+      - --entrypoints.syncthing-sync-22000-tcp.address=:22000
+      - --entrypoints.syncthing-sync-quic-22000-udp.address=:22000/udp
+      - --entrypoints.minecraft-25565-tcp.address=:25565/tcp
+      - --entrypoints.slskd-listen-50300-tcp.address=:50300
+      - --providers.docker.endpoint=unix:///var/run/docker.sock
+      - --providers.docker.exposedByDefault=false
+      - --providers.file.directory=/etc/traefik/dynamic # Enable file provider for dynamic config
+      - --providers.file.watch=true
+      - --experimental.plugins.oidc-authentication.moduleName=github.com/sevensolutions/traefik-oidc-auth
+      - --experimental.plugins.oidc-authentication.version=v0.17.0
+      - --certificatesresolvers.porkbun.acme.email=${ACME_EMAIL:?}
+      - --certificatesresolvers.porkbun.acme.storage=/letsencrypt/acme.json
+      - --certificatesresolvers.porkbun.acme.caserver=https://acme-v02.api.letsencrypt.org/directory
+      - --certificatesresolvers.porkbun.acme.dnschallenge.provider=porkbun
+      - --certificatesresolvers.porkbun.acme.dnschallenge.resolvers=1.1.1.1:53,1.0.0.1:53 # use public DNS servers for the check to avoid having to wait for the records to propagate to your router
+
+    labels:
+      - traefik.enable=true
+      - traefik.http.middlewares.traefik-https-redirect.redirectscheme.scheme=https
+      - traefik.http.middlewares.sslheader.headers.customrequestheaders.X-Forwarded-Proto=https
+      - traefik.http.routers.traefik.entrypoints=http
+      - traefik.http.routers.traefik.middlewares=traefik-https-redirect
+      - traefik.http.routers.traefik.rule=Host(`traefik.${HOST_DOMAIN:?}`)
+      - traefik.http.routers.traefik-secure.entrypoints=https
+      - traefik.http.routers.traefik-secure.rule=Host(`traefik.${HOST_DOMAIN:?}`)
+      - traefik.http.routers.traefik-secure.tls=true
+      - traefik.http.routers.traefik-secure.tls.certresolver=porkbun
+      - traefik.http.routers.traefik-secure.tls.domains[0].main=${HOST_DOMAIN:?}
+      - traefik.http.routers.traefik-secure.tls.domains[0].sans=*.${HOST_DOMAIN:?}
+      - traefik.http.routers.traefik-secure.service=api@internal
+      - traefik.http.routers.traefik-secure.middlewares=oidc-auth@file
+      - "loggifly.monitor=true"
+      - "loggifly.attach_logfile=true"
+      # Match errors, excluding syncthing's :22000 log noise.
+      - "loggifly.keywords.0.regex=^(?!.*:22000).* ERR "
+      - "loggifly.keywords.0.title_template=${HOST:?}#traefik - error"
+      - "loggifly.keywords.0.container_action=restart"
+      - "loggifly.keywords.0.container_action_cooldown=60"
+    networks:
+      - traefik
+
+  loggifly:
+    image: ghcr.io/clemcer/loggifly:v2.2.0@sha256:f6732f8a0aa1d75bf091d90c7fefa6a3df485b4365a1bfc0c517d0eadaeda5eb
+    container_name: traefik-loggifly
+    read_only: true
+    environment:
+      TZ: America/New_York
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    configs:
+      - source: loggifly
+        target: /config/config.yaml
+    restart: unless-stopped
+
+configs:
+  oidc-middleware:
+    content: |
+      http:
+        middlewares:
+          oidc-auth:
+            plugin:
+              oidc-authentication:
+                Secret: "${OIDC_MIDDLEWARE_SECRET:?}"
+                Provider:
+                  ClientId: "${OIDC_CLIENT_ID:?}"
+                  ClientSecret: "${OIDC_CLIENT_SECRET:?}"
+                  Url: "https://pocket-id.admin.homelab.akmin.dev"
+                Scopes:
+                  - openid
+                  - profile
+                  - email
+                # /api - so (most) apps can communicate with each other
+                # /rest,/auth,/share - navidrome API
+                # /jsonrpc - nzbget's API route
+                # /notify - apprise API
+                BypassAuthenticationRule: "PathRegexp(`/api`) || PathRegexp(`^/\\d+/`) || PathPrefix(`/rest`) || PathPrefix(`/auth`) || PathPrefix(`/share`) || PathPrefix(`/jsonrpc`) || PathPrefix(`/v1.Backrest`) || PathPrefix(`/notify`)"
+  loggifly:
+    content: |
+      version: 2
+      global:
+        # LoggiFly requires at least one keyword and one container rule.
+        keywords:
+          - keyword: reallylongkeywordthatwillnevermatchanything
+        defaults:
+          # Seconds between repeated triggers.
+          trigger_cooldown: 5
+      containers:
+        rules:
+          - container_name: "${HOST:?}-dummy-container"
+      notifications:
+        apprise:
+          # Any Apprise-compatible URL (https://github.com/caronc/apprise/wiki)
+          url: "${LOGGIFLY_APPRISE_URL:?}"
+
+# Created here and joined by every other stack on the host as an external
+# network, which is why each host's deploy config makes those stacks depend on
+# this one.
+networks:
+  traefik:
+    name: traefik

@@ -1,0 +1,19 @@
+name: doco-cd
+working_dir: stacks/doco-cd
+environment: { HOST: backup, HOST_DOMAIN: backup.homelab.akmin.dev }
+timeout: 120
+---
+name: traefik
+working_dir: stacks/traefik
+environment: { HOST: backup, HOST_DOMAIN: backup.homelab.akmin.dev }
+env_files: [secrets.sops.env]
+---
+name: dozzle
+working_dir: stacks/dozzle
+environment: { HOST: backup, HOST_DOMAIN: backup.homelab.akmin.dev }
+depends_on: [traefik]
+---
+name: syncthing
+working_dir: stacks/syncthing
+environment: { HOST: backup, HOST_DOMAIN: backup.homelab.akmin.dev }
+depends_on: [traefik]
