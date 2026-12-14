@@ -54,7 +54,13 @@ export class Lxc extends pulumi.ComponentResource {
         features: { nesting: true, keyctl: true, fuse: false },
         console: { enabled: true, type: "tty", ttyCount: 2 },
         networkInterfaces: [
-          { name: "eth0", bridge: PVE.bridge, enabled: true, firewall: true },
+          {
+            name: "eth0",
+            bridge: PVE.bridge,
+            enabled: true,
+            firewall: true,
+            macAddress: host.macAddress,
+          },
         ],
         initialization: {
           hostname: host.hostname,

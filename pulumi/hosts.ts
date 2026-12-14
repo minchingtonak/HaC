@@ -21,6 +21,8 @@ export const hostIp = (host: Host) => `${PVE.subnet}.${host.id}`;
 export interface Host {
   hostname: string;
   id: number;
+  /** Stable across rebuilds so router and client MAC mappings remain valid */
+  macAddress: string;
   description: string;
   cores: number;
   /** MiB */
@@ -54,6 +56,7 @@ export const HOSTS: Host[] = [
   {
     hostname: "admin",
     id: 213,
+    macAddress: "BC:24:11:AA:9C:55",
     description: "homelab administration-related apps",
     cores: 2,
     memory: 2048,
@@ -75,6 +78,7 @@ export const HOSTS: Host[] = [
   {
     hostname: "backup",
     id: 202,
+    macAddress: "BC:24:11:D4:90:56",
     description: "various backup-related services",
     cores: 4,
     memory: 8192,
@@ -101,6 +105,7 @@ export const HOSTS: Host[] = [
   {
     hostname: "ci",
     id: 214,
+    macAddress: "BC:24:11:4E:EA:43",
     description: "Forgejo Actions runner for Node.js container image builds",
     cores: 8,
     memory: 8192,
