@@ -251,11 +251,11 @@ What _is_ lost is everything on each container's root disk:
 ### Step 3: destroy the old platform (destructive, needs explicit go-ahead)
 
 - The branch deletes the old program, so destroy from a checkout of the last
-  pre-migration commit (`4e305ee0`, `main` before the merge), from a machine on
+  pre-migration commit (`3098a674`, `main` before the merge), from a machine on
   the LAN, not CI:
 
   ```bash
-  git worktree add ../hac-old 4e305ee0 && cd ../hac-old && pnpm install
+  git worktree add ../hac-old 3098a674 && cd ../hac-old && pnpm install
   pulumi destroy --stack minchingtonak/HaC/homelab
   ```
 
@@ -297,7 +297,7 @@ containers:
 
 - Run `pulumi destroy` on the new stack. Its container disks hold nothing that
   the repo or `/fast/appdata` doesn't already have.
-- In the `4e305ee0` worktree from step 3, run
+- In the `3098a674` worktree from step 3, run
   `pulumi up --stack minchingtonak/HaC/homelab`. The old stack's config is
   still in Pulumi Cloud and in that commit, so this recreates the old LXCs and
   stacks.
