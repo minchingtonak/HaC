@@ -34,7 +34,7 @@ export interface Host {
   /** [host path, container path]; app data lives on these, not the root disk */
   mounts: [string, string][];
   /** inbound rules beyond SSH/HTTP/HTTPS, which every host allows */
-  firewallRules?: proxmox.types.input.Network.FirewallRulesRule[];
+  firewallRules?: proxmox.types.input.firewall.RulesLegacyRule[];
 }
 
 const appData = (hostname: string): [string, string] => [

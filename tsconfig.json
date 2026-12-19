@@ -2,6 +2,7 @@
   "compilerOptions": {
     "strict": true,
     "outDir": "bin",
+    "rootDir": ".",
     "target": "es2021",
     "module": "nodenext",
     "moduleResolution": "nodenext",

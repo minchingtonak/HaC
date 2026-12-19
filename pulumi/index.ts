@@ -75,7 +75,7 @@ export const hosts = Object.fromEntries(
 
 // Enable only the guest firewalls; the Proxmox host firewall stays disabled.
 // The default policies preserve current host and forwarding behavior.
-new proxmox.network.Firewall(
+new proxmox.cluster.FirewallLegacy(
   "cluster-firewall",
   {
     enabled: true,

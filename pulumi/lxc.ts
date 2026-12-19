@@ -18,8 +18,8 @@ export interface LxcArgs {
  * Requires PVE ≥ 9.1 for Docker under the default AppArmor profile.
  */
 export class Lxc extends pulumi.ComponentResource {
-  public readonly container: proxmox.ct.Container;
-  public readonly firewallRules: proxmox.network.FirewallRules;
+  public readonly container: proxmox.ContainerLegacy;
+  public readonly firewallRules: proxmox.firewall.RulesLegacy;
   public readonly ip: string;
 
   constructor(
@@ -33,7 +33,7 @@ export class Lxc extends pulumi.ComponentResource {
     this.ip = hostIp(host);
     const pve = { provider: args.proxmoxProvider, parent: this };
 
-    this.container = new proxmox.ct.Container(
+    this.container = new proxmox.ContainerLegacy(
       name,
       {
         nodeName: PVE.node,
@@ -78,7 +78,7 @@ export class Lxc extends pulumi.ComponentResource {
 
     const fw = { ...pve, dependsOn: this.container, deleteBeforeReplace: true };
 
-    new proxmox.network.FirewallOptions(
+    new proxmox.firewall.OptionsLegacy(
       `${name}-fw-options`,
       {
         nodeName: PVE.node,
@@ -97,7 +97,7 @@ export class Lxc extends pulumi.ComponentResource {
       fw,
     );
 
-    this.firewallRules = new proxmox.network.FirewallRules(
+    this.firewallRules = new proxmox.firewall.RulesLegacy(
       `${name}-fw-rules`,
       {
         nodeName: PVE.node,
