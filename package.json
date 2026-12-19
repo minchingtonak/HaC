@@ -1,7 +1,7 @@
 {
   "name": "hac",
   "main": "pulumi/index.ts",
-  "packageManager": "pnpm@12.28.0",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "check": "pnpm exec prettier --check .",
     "format": "pnpm exec prettier --write .",
