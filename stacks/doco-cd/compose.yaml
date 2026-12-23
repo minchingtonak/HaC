@@ -2,7 +2,7 @@
 # bootstrap reads this file's image, repository, and reference.
 services:
   doco-cd:
-    image: ghcr.io/kimdre/doco-cd:0.140.0@sha256:4c58275c9d9e6f4afd76e7613751eff40698c9dd180fbfb1353f000b074254ce
+    image: ghcr.io/kimdre/doco-cd:0.144.0@sha256:29cb8691c16df8a65fb1248ae6dafe901dfeb4c68ff889a00321b298997e455e
     restart: unless-stopped
     depends_on:
       apprise:
