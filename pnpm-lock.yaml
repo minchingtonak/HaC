@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@muhlba91/pulumi-proxmoxve':
-        specifier: ^8.8.1
-        version: 8.8.1(typescript@6.0.3)
+        specifier: ^8.9.0
+        version: 8.9.0(typescript@6.0.3)
       '@pulumi/command':
         specifier: ^1.3.0
         version: 1.3.0(typescript@6.0.3)
@@ -420,8 +420,8 @@ packages:
     resolution: {integrity: sha512-XGSsWDweP80Fks16lwkAUIr54ICyBs6PsI4mpfTLQaWgEJRtY9xEV+PeyDpJ+sJEGZxqINlpmAwe/6tS1pP8Ng==}
     engines: {node: '>=10.3.0'}
 
-  '@muhlba91/pulumi-proxmoxve@8.8.1':
-    resolution: {integrity: sha512-dap3pt7gPBzKe/pIVrjs+hQ77szgr00cDaPwbJG2X3qawASHCYE8p18tAddBAHrSwDA29wSmWf4QMaOpDnJJFQ==}
+  '@muhlba91/pulumi-proxmoxve@8.9.0':
+    resolution: {integrity: sha512-+jgHITP/bOIVy23GpV/6b18yQ1eDwiKrV0KiTaUgyhSxO2lv7h5V2q7J0J8Z/+1BWNpQfM42xoIXUSk6tc8Pcw==}
 
   '@opentelemetry/api-logs@0.220.0':
     resolution: {integrity: sha512-CmVa4ImJ+ynfrPMNaAXHET6Bhb44SwzmfyVJFq9ni2jgXJR/l7C6gfVFddNmHP+ZOkP9cf4f9DBe68qVLTHc9w==}
@@ -1535,7 +1535,7 @@ snapshots:
 
   '@logdna/tail-file@2.2.0': {}
 
-  '@muhlba91/pulumi-proxmoxve@8.8.1(typescript@6.0.3)':
+  '@muhlba91/pulumi-proxmoxve@8.9.0(typescript@6.0.3)':
     dependencies:
       '@pulumi/pulumi': 3.280.0(typescript@6.0.3)
     transitivePeerDependencies:
