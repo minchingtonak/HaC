@@ -14,7 +14,7 @@
     "@muhlba91/pulumi-proxmoxve": "^8.8.1",
     "@pulumi/command": "^1.3.0",
     "@pulumi/porkbun": "file:sdks/porkbun",
-    "@pulumi/pulumi": "^3.280.0"
+    "@pulumi/pulumi": "^3.282.0"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
