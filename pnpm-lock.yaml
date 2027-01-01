@@ -195,7 +195,7 @@ importers:
         specifier: file:sdks/porkbun
         version: file:sdks/porkbun
       '@pulumi/pulumi':
-        specifier: ^3.282.0
+        specifier: ^3.283.0
         version: 3.283.0(typescript@6.0.3)
     devDependencies:
       '@commitlint/cli':
